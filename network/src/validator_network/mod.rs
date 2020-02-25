@@ -24,11 +24,6 @@ use std::{default::Default, marker::PhantomData, pin::Pin, time::Duration};
 
 pub mod network_builder;
 
-#[cfg(test)]
-mod test;
-#[cfg(any(feature = "testing", test))]
-pub mod test_network;
-
 use libra_types::PeerId;
 
 /// Events received by network clients in a validator
