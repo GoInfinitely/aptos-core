@@ -9,17 +9,25 @@ bug:  This assertion might not hold.
 
 bug:  This assertion might not hold.
 
-      ┌── libra_account.bpl:1044:6 ───
+      ┌── libra_account.bpl:1116:6 ───
       │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
+ 1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
       │      ^
       │
 
 bug:  This assertion might not hold.
 
-      ┌── libra_account.bpl:1044:6 ───
+      ┌── libra_account.bpl:1138:6 ───
       │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
+ 1138 │     assert false; // $LCS_to_bytes not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1138:6 ───
+      │
+ 1138 │     assert false; // $LCS_to_bytes not implemented
       │      ^
       │
 
@@ -49,57 +57,17 @@ bug:  This assertion might not hold.
 
 bug:  This assertion might not hold.
 
-      ┌── libra_account.bpl:1044:6 ───
+      ┌── libra_account.bpl:1116:6 ───
       │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
+ 1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
       │      ^
       │
 
 bug:  This assertion might not hold.
 
-      ┌── libra_account.bpl:1044:6 ───
+      ┌── libra_account.bpl:1138:6 ───
       │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
-      │      ^
-      │
-
-bug:  This assertion might not hold.
-
-      ┌── libra_account.bpl:1044:6 ───
-      │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
-      │      ^
-      │
-
-bug:  This assertion might not hold.
-
-      ┌── libra_account.bpl:1044:6 ───
-      │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
-      │      ^
-      │
-
-bug:  This assertion might not hold.
-
-      ┌── libra_account.bpl:1044:6 ───
-      │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
-      │      ^
-      │
-
-bug:  This assertion might not hold.
-
-      ┌── libra_account.bpl:1044:6 ───
-      │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
-      │      ^
-      │
-
-bug:  This assertion might not hold.
-
-      ┌── libra_account.bpl:1044:6 ───
-      │
- 1044 │     assert false; // $AddressUtil_address_to_bytes not implemented
+ 1138 │     assert false; // $LCS_to_bytes not implemented
       │      ^
       │
 
@@ -108,5 +76,53 @@ bug:  This assertion might not hold.
       ┌── libra_account.bpl:1116:6 ───
       │
  1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1138:6 ───
+      │
+ 1138 │     assert false; // $LCS_to_bytes not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1138:6 ───
+      │
+ 1138 │     assert false; // $LCS_to_bytes not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1116:6 ───
+      │
+ 1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1116:6 ───
+      │
+ 1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1116:6 ───
+      │
+ 1116 │     assert false; // $LibraAccount_write_to_event_store not implemented
+      │      ^
+      │
+
+bug:  This assertion might not hold.
+
+      ┌── libra_account.bpl:1138:6 ───
+      │
+ 1138 │     assert false; // $LCS_to_bytes not implemented
       │      ^
       │
