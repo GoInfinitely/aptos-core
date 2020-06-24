@@ -14,11 +14,12 @@ use crate::{
     },
 };
 use backup_service::start_backup_service;
-use libra_config::config::NodeConfig;
+use libra_config::utils::get_available_port;
 use libra_temppath::TempPath;
 use libra_types::transaction::PRE_GENESIS_VERSION;
 use std::sync::Arc;
 use storage_interface::DbReader;
+use tokio::time::Duration;
 
 #[test]
 fn end_to_end() {
@@ -28,9 +29,9 @@ fn end_to_end() {
     backup_dir.create_as_dir().unwrap();
     let store: Arc<dyn BackupStorage> = Arc::new(LocalFs::new(backup_dir.path().to_path_buf()));
 
-    let config = NodeConfig::random();
-    let mut rt = start_backup_service(config.storage.backup_service_port, src_db);
-    let client = Arc::new(BackupServiceClient::new(config.storage.backup_service_port));
+    let port = get_available_port();
+    let mut rt = start_backup_service(port, src_db);
+    let client = Arc::new(BackupServiceClient::new(port));
     let (version, state_root_hash) = rt.block_on(client.get_latest_state_root()).unwrap();
     let manifest_handle = rt
         .block_on(
@@ -65,4 +66,6 @@ fn end_to_end() {
             .account_state_root_hash,
         state_root_hash,
     );
+
+    rt.shutdown_timeout(Duration::from_secs(1));
 }
