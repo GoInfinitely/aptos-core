@@ -13,6 +13,7 @@ module Libra {
     use 0x1::Vector;
     use 0x1::Roles::{Self, Capability, TreasuryComplianceRole};
     use 0x1::LibraConfig::CreateOnChainConfig;
+    use 0x1::LibraTimestamp;
 
     resource struct RegisterNewCurrency {}
 
@@ -195,11 +196,12 @@ module Libra {
     /// Initialization of the `Libra` module; initializes the set of
     /// registered currencies in the `0x1::RegisteredCurrencies` on-chain
     /// config, and publishes the `CurrencyRegistrationCapability` under the
-    /// `CoreAddresses::LIBRA_ROOT_ADDRESS()`.
+    /// `CoreAddresses::LIBRA_ROOT_ADDRESS()`. This can only be called from genesis.
     public fun initialize(
         config_account: &signer,
         create_config_capability: &Capability<CreateOnChainConfig>,
     ) {
+        LibraTimestamp::assert_is_genesis();
         // Operational constraint
         assert(
             Signer::address_of(config_account) == CoreAddresses::LIBRA_ROOT_ADDRESS(),
@@ -210,39 +212,46 @@ module Libra {
     }
 
     /// Publishes the `MintCapability` `cap` for the `CoinType` currency
-    /// under `account`. `CoinType`  must be a registered currency type,
-    /// and the `account` must be an association account.
+    /// under `account`. `CoinType`  must be a registered currency type.
+    /// The caller must pass a `TreasuryComplianceRole` capability.
     public fun publish_mint_capability<CoinType>(
         account: &signer,
         cap: MintCapability<CoinType>,
         _: &Capability<TreasuryComplianceRole>,
     ) {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         move_to(account, cap)
     }
 
     /// Publishes the `BurnCapability` `cap` for the `CoinType` currency under `account`. `CoinType`
-    /// must be a registered currency type, and the `account` must be an
-    /// association account.
+    /// must be a registered currency type.
+    /// The caller must pass a `TreasuryComplianceRole` capability.
     public fun publish_burn_capability<CoinType>(
         account: &signer,
         cap: BurnCapability<CoinType>,
         _: &Capability<TreasuryComplianceRole>,
     ) {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         move_to(account, cap)
     }
 
     /// Mints `amount` coins. The `account` must hold a
     /// `MintCapability<CoinType>` at the top-level in order for this call
     /// to be successful, and will fail with `MISSING_DATA` otherwise.
-    public fun mint<CoinType>(account: &signer, amount: u64): Libra<CoinType>
+    public fun mint<CoinType>(account: &signer, value: u64): Libra<CoinType>
     acquires CurrencyInfo, MintCapability {
         mint_with_capability(
-            amount,
+            value,
             borrow_global<MintCapability<CoinType>>(Signer::address_of(account))
         )
     }
+    spec fun mint {
+        aborts_if !exists<MintCapability<CoinType>>(Signer::spec_address_of(account));
+        include MintAbortsIf<CoinType>;
+        include MintEnsures<CoinType>;
+    }
+
+
 
     /// Burns the coins currently held in the `Preburn` resource held under `preburn_address`.
     /// Calls to this functions will fail if the `account` does not have a
@@ -275,7 +284,7 @@ module Libra {
     /// Create a new `Preburn` resource, and return it back to the sender.
     /// The `CoinType` must be a registered currency on-chain.
     public fun new_preburn<CoinType>(): Preburn<CoinType> {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         Preburn<CoinType> { requests: Vector::empty() }
     }
 
@@ -287,7 +296,7 @@ module Libra {
         value: u64,
         _capability: &MintCapability<CoinType>
     ): Libra<CoinType> acquires CurrencyInfo {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         let currency_code = currency_code<CoinType>();
         // update market cap resource to reflect minting
         let info = borrow_global_mut<CurrencyInfo<CoinType>>(CoreAddresses::CURRENCY_INFO_ADDRESS());
@@ -305,6 +314,23 @@ module Libra {
         };
 
         Libra<CoinType> { value }
+    }
+    spec fun mint_with_capability {
+        include MintAbortsIf<CoinType>;
+        include MintEnsures<CoinType>;
+    }
+    spec schema MintAbortsIf<CoinType> {
+        value: u64;
+        aborts_if !spec_is_currency<CoinType>();
+        aborts_if !spec_currency_info<CoinType>().can_mint;
+        aborts_if spec_currency_info<CoinType>().total_value + value > max_u128();
+    }
+    spec schema MintEnsures<CoinType> {
+        value: u64;
+        result: Libra<CoinType>;
+        ensures spec_currency_info<CoinType>().total_value
+                    == old(spec_currency_info<CoinType>().total_value) + value;
+        ensures result.value == value;
     }
 
     /// Add the `coin` to the `preburn` queue in the `Preburn` resource
@@ -336,6 +362,22 @@ module Libra {
                 }
             );
         };
+    }
+    spec fun preburn_with_resource {
+        include PreburnAbortsIf<CoinType>;
+        include PreburnEnsures<CoinType>;
+    }
+    spec schema PreburnAbortsIf<CoinType> {
+        coin: Libra<CoinType>;
+        aborts_if !spec_is_currency<CoinType>();
+        aborts_if spec_currency_info<CoinType>().preburn_value + coin.value > max_u64();
+    }
+    spec schema PreburnEnsures<CoinType> {
+        coin: Libra<CoinType>;
+        preburn: Preburn<CoinType>;
+        ensures Vector::eq_push_back(preburn.requests, old(preburn.requests), coin);
+        ensures spec_currency_info<CoinType>().preburn_value
+                    == old(spec_currency_info<CoinType>().preburn_value) + coin.value;
     }
 
     ///////////////////////////////////////////////////////////////////////////
@@ -373,6 +415,11 @@ module Libra {
         let sender = Signer::address_of(account);
         preburn_with_resource(coin, borrow_global_mut<Preburn<CoinType>>(sender), sender);
     }
+    spec fun preburn_to {
+        aborts_if !exists<Preburn<CoinType>>(Signer::spec_address_of(account));
+        include PreburnAbortsIf<CoinType>;
+        include PreburnEnsures<CoinType>{preburn: global<Preburn<CoinType>>(Signer::spec_address_of(account))};
+    }
 
     /// Permanently removes the coins held in the `Preburn` resource stored at `preburn_address` and
     /// updates the market cap accordingly. If there are multiple preburn
@@ -391,6 +438,11 @@ module Libra {
             preburn_address,
             capability
         )
+    }
+    spec fun burn_with_capability {
+        aborts_if !exists<Preburn<CoinType>>(preburn_address);
+        include BurnAbortsIf<CoinType>{preburn: global<Preburn<CoinType>>(preburn_address)};
+        include BurnEnsures<CoinType>{preburn: global<Preburn<CoinType>>(preburn_address)};
     }
 
     /// Permanently removes the coins held in the `Preburn` resource `preburn` stored at `preburn_address` and
@@ -423,6 +475,27 @@ module Libra {
                 }
             );
         };
+    }
+    spec fun burn_with_resource_cap {
+        include BurnAbortsIf<CoinType>;
+        include BurnEnsures<CoinType>;
+    }
+    spec schema BurnAbortsIf<CoinType> {
+        preburn: Preburn<CoinType>;
+        aborts_if !spec_is_currency<CoinType>();
+        aborts_if len(preburn.requests) == 0;
+        aborts_if {
+            let i = spec_currency_info<CoinType>();
+            i.total_value < preburn.requests[0].value || i.preburn_value < preburn.requests[0].value
+        };
+    }
+    spec schema BurnEnsures<CoinType> {
+        preburn: Preburn<CoinType>;
+        ensures Vector::eq_pop_front(preburn.requests, old(preburn.requests));
+        ensures spec_currency_info<CoinType>().total_value
+                == old(spec_currency_info<CoinType>().total_value) - old(preburn.requests[0].value);
+        ensures spec_currency_info<CoinType>().preburn_value
+                == old(spec_currency_info<CoinType>().preburn_value) - old(preburn.requests[0].value);
     }
 
     /// Cancels the burn request in the `Preburn` resource stored at `preburn_address` and
@@ -487,7 +560,7 @@ module Libra {
     /// Create a new `Libra<CoinType>` with a value of `0`. Anyone can call
     /// this and it will be successful as long as `CoinType` is a registered currency.
     public fun zero<CoinType>(): Libra<CoinType> {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         Libra<CoinType> { value: 0 }
     }
 
@@ -505,6 +578,12 @@ module Libra {
         let other = withdraw(&mut coin, amount);
         (coin, other)
     }
+    spec fun split {
+        aborts_if coin.value < amount;
+        ensures result_1.value == coin.value - amount;
+        ensures result_2.value == amount;
+    }
+
 
     /// Withdraw `amount` from the passed-in `coin`, where the original coin is modified in place.
     /// After this function is executed, the original `coin` will have
@@ -517,12 +596,22 @@ module Libra {
         coin.value = coin.value - amount;
         Libra { value: amount }
     }
+    spec fun withdraw {
+        aborts_if coin.value < amount;
+        ensures coin.value == old(coin.value) - amount;
+        ensures result.value == amount;
+    }
 
     /// Return a `Libra<CoinType>` worth `coin.value` and reduces the `value` of the input `coin` to
     /// zero. Does not abort.
     public fun withdraw_all<CoinType>(coin: &mut Libra<CoinType>): Libra<CoinType> {
         let val = coin.value;
         withdraw(coin, val)
+    }
+    spec fun withdraw_all {
+        aborts_if false;
+        ensures result.value == old(coin.value);
+        ensures coin.value == 0;
     }
 
     /// Combines the two coins of the same currency `CoinType` passed-in,
@@ -531,6 +620,11 @@ module Libra {
         deposit(&mut coin1, coin2);
         coin1
     }
+    spec fun join {
+        aborts_if coin1.value + coin2.value > max_u64();
+        ensures result.value == coin1.value + coin2.value;
+    }
+
 
     /// "Merges" the two coins.
     /// The coin passed in by reference will have a value equal to the sum of the two coins
@@ -547,6 +641,9 @@ module Libra {
     public fun destroy_zero<CoinType>(coin: Libra<CoinType>) {
         let Libra { value } = coin;
         assert(value == 0, 5)
+    }
+    spec fun destroy_zero {
+        aborts_if coin.value > 0;
     }
 
     ///////////////////////////////////////////////////////////////////////////
@@ -601,6 +698,15 @@ module Libra {
             &borrow_global<CurrencyRegistrationCapability>(CoreAddresses::LIBRA_ROOT_ADDRESS()).cap
         );
         (MintCapability<CoinType>{}, BurnCapability<CoinType>{})
+    }
+    spec fun register_currency {
+        aborts_if Signer::spec_address_of(account) != CoreAddresses::SPEC_CURRENCY_INFO_ADDRESS();
+        aborts_if !exists<CurrencyRegistrationCapability>(CoreAddresses::SPEC_LIBRA_ROOT_ADDRESS());
+        aborts_if exists<CurrencyInfo<CoinType>>(Signer::spec_address_of(account));
+        aborts_if spec_is_currency<CoinType>();
+        include RegisteredCurrencies::AddCurrencyCodeAbortsIf;
+
+        ensures spec_is_currency<CoinType>();
     }
 
     /// Returns the total amount of currency minted of type `CoinType`.
@@ -669,7 +775,7 @@ module Libra {
         _: &Capability<TreasuryComplianceRole>,
         lbr_exchange_rate: FixedPoint32
     ) acquires CurrencyInfo {
-        assert_is_coin<FromCoinType>();
+        assert_is_currency<FromCoinType>();
         let currency_info = borrow_global_mut<CurrencyInfo<FromCoinType>>(CoreAddresses::CURRENCY_INFO_ADDRESS());
         currency_info.to_lbr_exchange_rate = lbr_exchange_rate;
         Event::emit_event(
@@ -697,7 +803,7 @@ module Libra {
     /// start out in the default state of `can_mint = true`.
     public fun update_minting_ability<CoinType>(_: &Capability<TreasuryComplianceRole>, can_mint: bool)
     acquires CurrencyInfo {
-        assert_is_coin<CoinType>();
+        assert_is_currency<CoinType>();
         let currency_info = borrow_global_mut<CurrencyInfo<CoinType>>(CoreAddresses::CURRENCY_INFO_ADDRESS());
         currency_info.can_mint = can_mint;
     }
@@ -707,7 +813,7 @@ module Libra {
     ///////////////////////////////////////////////////////////////////////////
 
     /// Asserts that `CoinType` is a registered currency.
-    fun assert_is_coin<CoinType>() {
+    fun assert_is_currency<CoinType>() {
         assert(is_currency<CoinType>(), 1);
     }
 
@@ -721,51 +827,16 @@ module Libra {
     }
 
     spec module {
-        /// Checks whether currency is registered.
-        /// Mirrors `Self::is_currency<CoinType>` in Move, above.
+        /// Checks whether currency is registered. Mirrors `Self::is_currency<CoinType>`.
         define spec_is_currency<CoinType>(): bool {
             exists<CurrencyInfo<CoinType>>(CoreAddresses::SPEC_CURRENCY_INFO_ADDRESS())
         }
+
+        /// Returns currency information.
+        define spec_currency_info<CoinType>(): CurrencyInfo<CoinType> {
+            global<CurrencyInfo<CoinType>>(CoreAddresses::SPEC_CURRENCY_INFO_ADDRESS())
+        }
     }
-
-    /// ## Management of capabilities
-
-    /*
-
-    spec schema OnlyAssocHasMintCapabilityInvariant {
-        /// Before a currency is registered, there is no mint capability for that currency.
-        invariant module forall coin_type: type, addr1: address:
-            !spec_is_currency<coin_type>() ==> !exists<MintCapability<coin_type>>(addr1);
-
-        /// After a currency is registered, only accounts with association privilege
-        /// have the mint capability for that currency.
-        invariant module forall coin_type: type, addr1: address
-            where spec_is_currency<coin_type>():
-                exists<MintCapability<coin_type>>(addr1)
-                    ==> Association::spec_addr_is_association(addr1);
-    }
-
-    spec module {
-        apply OnlyAssocHasMintCapabilityInvariant to *, *<CoinType>;
-    }
-
-    spec schema OnlyAssocHasBurnCapabilityInvariant {
-        /// Before a currency is registered, there is no burn capability for that currency.
-        invariant module forall coin_type: type, addr1: address:
-            !spec_is_currency<coin_type>() ==> !exists<BurnCapability<coin_type>>(addr1);
-
-        /// After a currency is registered, only accounts with association privileges
-        /// has the burn capability for that currency.
-        invariant module forall coin_type: type, addr1: address
-            where spec_is_currency<coin_type>():
-                exists<BurnCapability<coin_type>>(addr1)
-                    ==> Association::spec_addr_is_association(addr1);
-    }
-
-    spec module {
-        apply OnlyAssocHasBurnCapabilityInvariant to *, *<CoinType>;
-    }
-    */
 
     /// ## Conservation of currency
 
@@ -775,6 +846,7 @@ module Libra {
         global sum_of_coin_values<CoinType>: num;
     }
 
+    /// Account for updating `sum_of_coin_values` when a `Libra` is packed or unpacked.
     spec struct Libra {
         invariant pack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> + value;
         invariant unpack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> - value;
@@ -816,7 +888,5 @@ module Libra {
           module and maybe add a spec variable representing the sum of account
           balances.
     */
-
-    // TODO: What happens to the CurrencyRegistrationCapability?
 }
 }
