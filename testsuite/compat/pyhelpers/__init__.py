@@ -1,1 +1,2 @@
-# if this line is removed cargo x lint will complain
+# Copyright (c) The Libra Core Contributors
+# SPDX-License-Identifier: Apache-2.0
