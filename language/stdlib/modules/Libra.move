@@ -158,12 +158,6 @@ module Libra {
         exchange_rate_update_events: EventHandle<ToLBRExchangeRateUpdateEvent>,
     }
 
-    // TODO (dd): It would be great to be able to prove this, but requires more work.
-    // This may help prove other useful properties.
-    // spec struct CurrencyInfo {
-    //     invariant preburn_value <= total_value;
-    // }
-
     /// A holding area where funds that will subsequently be burned wait while their underlying
     /// assets are moved off-chain.
     /// This resource can only be created by the holder of a `BurnCapability`. An account that
@@ -219,7 +213,6 @@ module Libra {
     /// Publishes the `BurnCapability` `cap` for the `CoinType` currency under `account`. `CoinType`
     /// must be a registered currency type.
     /// The caller must pass a `TreasuryComplianceRole` capability.
-    /// TODO (dd): I think there is a multiple signer problem here.
     public fun publish_burn_capability<CoinType>(
         account: &signer,
         cap: BurnCapability<CoinType>,
@@ -228,6 +221,18 @@ module Libra {
         assert(Roles::has_treasury_compliance_role(tc_account), ENOT_TREASURY_COMPLIANCE);
         assert_is_currency<CoinType>();
         move_to(account, cap)
+    }
+
+    spec schema PublishBurnCapAbortsIfs<CoinType> {
+        account: &signer;
+        tc_account: &signer;
+        aborts_if !Roles::spec_has_treasury_compliance_role_addr(Signer::spec_address_of(tc_account));
+        aborts_if exists<BurnCapability<CoinType>>(Signer::spec_address_of(account));
+    }
+
+    spec fun publish_burn_capability {
+        aborts_if !spec_is_currency<CoinType>();
+        include PublishBurnCapAbortsIfs<CoinType>;
     }
 
     spec module {
@@ -362,8 +367,6 @@ module Libra {
         };
     }
     spec fun preburn_with_resource {
-        // TODO (dd): Could not figure this out. Maybe there is an overflow in deposit?
-        pragma aborts_if_is_partial = true;
         include PreburnAbortsIf<CoinType>;
         aborts_if preburn.to_burn.value != 0;
         include PreburnEnsures<CoinType>;
@@ -392,8 +395,6 @@ module Libra {
     ): Preburn<CoinType> {
         assert(Roles::has_treasury_compliance_role(tc_account), ENOT_TREASURY_COMPLIANCE);
         assert_is_currency<CoinType>();
-        // TODO (dd): consider adding an assertion here that to_burn <= info.total_value
-        // I don't think it can happen, but that may be difficult to prove.
         Preburn<CoinType> { to_burn: zero<CoinType>() }
     }
 
@@ -416,14 +417,15 @@ module Libra {
     /// Calls to this function will fail if `account` does not have a
     /// `Preburn<CoinType>` resource published under it.
     public fun preburn_to<CoinType>(
-        account: &signer, coin: Libra<CoinType>) acquires CurrencyInfo, Preburn {
+        account: &signer,
+        coin: Libra<CoinType>
+    ) acquires CurrencyInfo, Preburn {
         let sender = Signer::address_of(account);
         preburn_with_resource(coin, borrow_global_mut<Preburn<CoinType>>(sender), sender);
     }
     spec fun preburn_to {
-        // TODO: Missing aborts_if in preburn_with_resource
-        pragma aborts_if_is_partial = true;
         aborts_if !exists<Preburn<CoinType>>(Signer::spec_address_of(account));
+        aborts_if global<Preburn<CoinType>>(Signer::spec_address_of(account)).to_burn.value != 0;
         include PreburnAbortsIf<CoinType>;
         include PreburnEnsures<CoinType>{preburn: global<Preburn<CoinType>>(Signer::spec_address_of(account))};
     }
@@ -498,8 +500,6 @@ module Libra {
 
     spec schema BurnEnsures<CoinType> {
         preburn: Preburn<CoinType>;
-        // TODO(moezinia) made changes to preburn area which affect these abort conditions
-        // ensures Vector::eq_pop_front(preburn.requests, old(preburn.requests));
         ensures spec_currency_info<CoinType>().total_value
                 == old(spec_currency_info<CoinType>().total_value) - old(preburn.to_burn.value);
         ensures spec_currency_info<CoinType>().preburn_value
@@ -696,6 +696,14 @@ module Libra {
     }
     spec fun register_currency {
         aborts_if !Roles::spec_has_register_new_currency_privilege_addr(Signer::spec_address_of(lr_account));
+        include RegisterCurrencyAbortsIf<CoinType>;
+        ensures spec_is_currency<CoinType>();
+        ensures spec_currency_info<CoinType>().total_value == 0;
+    }
+
+    spec schema RegisterCurrencyAbortsIf<CoinType> {
+        lr_account: signer;
+        aborts_if !Roles::spec_has_register_new_currency_privilege_addr(Signer::spec_address_of(lr_account));
         aborts_if Signer::spec_address_of(lr_account) != CoreAddresses::SPEC_CURRENCY_INFO_ADDRESS();
         aborts_if exists<CurrencyInfo<CoinType>>(Signer::spec_address_of(lr_account));
         aborts_if spec_is_currency<CoinType>();
@@ -734,9 +742,9 @@ module Libra {
     }
 
     spec fun register_SCS_currency {
-        // TODO (dd): I could not figure out what the problem was here.
-        pragma aborts_if_is_partial = true;
-        // include RegisterCurrencyAbortsIf<CoinType>;
+        aborts_if exists<MintCapability<CoinType>>(Signer::spec_address_of(tc_account));
+        include RegisterCurrencyAbortsIf<CoinType>;
+        include PublishBurnCapAbortsIfs<CoinType>{account: tc_account};
         ensures spec_has_mint_capability<CoinType>(Signer::spec_address_of(tc_account));
     }
 
@@ -948,13 +956,12 @@ module Libra {
             forall addr1: address where old(exists<MintCapability<coin_type>>(addr1)):
                 exists<MintCapability<coin_type>>(addr1);
 
-        // TODO: Only an address with a MintCapability may increase the amount of currency
         // TODO: Only the account managing the currency may mint.  (add manager field to CurrencyInfo?)
 
         // If address has a mint capability, it has the treasury compliance role
-        // TODO: change has_..._role functions to take addresses, not signers.
-//        ensures forall addr1: address where exists<MintCapability<CoinType>>(addr1):
-//                                        Roles::spec_has_treasury_compliance_role(addr1);
+        ensures forall coin_type: type:
+            forall addr1: address where exists<MintCapability<coin_type>>(addr1):
+                 Roles::spec_has_treasury_compliance_role_addr(addr1);
     }
 
     spec module {
@@ -964,28 +971,20 @@ module Libra {
 
     /// ## Conservation of currency
 
-    spec module {
-        /// Maintain a spec variable representing the sum of
-        /// all coins of a currency type.
-        global sum_of_coin_values<CoinType>: num;
-    }
-
-    /// Account for updating `sum_of_coin_values` when a `Libra` is packed or unpacked.
-    spec struct Libra {
-        invariant pack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> + value;
-        invariant unpack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> - value;
-    }
-
-    // spec schema TotalValueRemainsSame<CoinType> {
-    //     /// The total amount of currency stays constant.
-    //     ensures sum_of_coin_values<CoinType> == old(sum_of_coin_values<CoinType>);
-    // }
+    /// TODO (dd): Unfortunately, improvements to the memory model have made it
+    /// difficult to compute sum_of_coin_values correctly. We will need
+    /// another approach for expressing this invariant.
 
     // spec module {
-    //     /// Only mint and burn functions can change the total amount of currency.
-    //     apply TotalValueRemainsSame<CoinType> to *<CoinType>
-    //         except mint<CoinType>, mint_with_capability<CoinType>,
-    //         burn<CoinType>, burn_with_capability<CoinType>, burn_with_resource_cap<CoinType>;
+    //     /// Maintain a spec variable representing the sum of
+    //     /// all coins of a currency type.
+    //     global sum_of_coin_values<CoinType>: num;
+    // }
+
+    // /// Account for updating `sum_of_coin_values` when a `Libra` is packed or unpacked.
+    // spec struct Libra {
+    //     invariant pack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> + value;
+    //     invariant unpack sum_of_coin_values<CoinType> = sum_of_coin_values<CoinType> - value;
     // }
 
     // spec schema SumOfCoinValuesInvariant<CoinType> {
@@ -1001,18 +1000,22 @@ module Libra {
     //     apply SumOfCoinValuesInvariant<CoinType> to *<CoinType>;
     // }
 
-    /*
-    TODO: specify the following:
+    /// TODO (dd): It would be great if we could prove that there is never a coin or a set of coins whose
+    /// aggregate value exceeds the CoinInfo.total_value.  However, that property involves summations over
+    /// all resources and is beyond the capabilities of the specification logic or the prover, currently.
 
-          sum of coin values in preburn + sum of account balances == total value
-
-          This is false right now because in `cancel_burn`, we return the coin
-          directly instead of depositing it into an account. However, even after
-          this has been fixed, we will likely need to coordinate with the account
-          module and maybe add a spec variable representing the sum of account
-          balances.
-    */
-
+    spec schema TotalValueRemainsSame<CoinType> {
+        /// The total amount of currency stays constant. The antecedant excludes register_currency
+        /// and register_SCS_currency, because they make start the currency with total_value = 0.
+        ensures old(spec_is_currency<CoinType>())
+            ==> spec_currency_info<CoinType>().total_value == old(spec_currency_info<CoinType>().total_value);
+    }
+    spec module {
+        /// Only mint and burn functions can change the total amount of currency.
+        apply TotalValueRemainsSame<CoinType> to *<CoinType>
+            except mint<CoinType>, mint_with_capability<CoinType>,
+            burn<CoinType>, burn_with_capability<CoinType>, burn_with_resource_cap<CoinType>;
+    }
 
 }
 }
