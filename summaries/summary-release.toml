@@ -748,6 +748,13 @@ status = 'direct'
 features = []
 
 [[target-package]]
+name = 'fail'
+version = '0.4.0'
+crates-io = true
+status = 'direct'
+features = []
+
+[[target-package]]
 name = 'futures'
 version = '0.3.5'
 crates-io = true
@@ -2386,13 +2393,6 @@ status = 'transitive'
 features = ['alloc', 'zeroize_derive']
 
 [[host-package]]
-name = 'inject-error'
-version = '0.1.0'
-workspace-path = 'common/inject-error'
-status = 'workspace'
-features = []
-
-[[host-package]]
 name = 'libra-crypto-derive'
 version = '0.1.0'
 workspace-path = 'crypto/crypto-derive'
@@ -2405,13 +2405,6 @@ version = '0.1.0'
 workspace-path = 'common/num-variants'
 status = 'workspace'
 features = []
-
-[[host-package]]
-name = 'anyhow'
-version = '1.0.32'
-crates-io = true
-status = 'direct'
-features = ['default', 'std']
 
 [[host-package]]
 name = 'async-trait'
@@ -2449,13 +2442,6 @@ status = 'direct'
 features = ['default', 'proc-macro']
 
 [[host-package]]
-name = 'rand'
-version = '0.7.3'
-crates-io = true
-status = 'direct'
-features = ['alloc', 'default', 'getrandom', 'getrandom_package', 'libc', 'std']
-
-[[host-package]]
 name = 'syn'
 version = '1.0.37'
 crates-io = true
@@ -2475,6 +2461,13 @@ version = '0.11.0'
 crates-io = true
 status = 'transitive'
 features = []
+
+[[host-package]]
+name = 'anyhow'
+version = '1.0.32'
+crates-io = true
+status = 'transitive'
+features = ['default', 'std']
 
 [[host-package]]
 name = 'atty'
@@ -2566,13 +2559,6 @@ version = '0.3.5'
 crates-io = true
 status = 'transitive'
 features = []
-
-[[host-package]]
-name = 'getrandom'
-version = '0.1.14'
-crates-io = true
-status = 'transitive'
-features = ['std']
 
 [[host-package]]
 name = 'glob'
@@ -2743,13 +2729,6 @@ status = 'transitive'
 features = []
 
 [[host-package]]
-name = 'ppv-lite86'
-version = '0.2.8'
-crates-io = true
-status = 'transitive'
-features = ['simd', 'std']
-
-[[host-package]]
 name = 'proc-macro-error'
 version = '1.0.4'
 crates-io = true
@@ -2792,13 +2771,6 @@ status = 'transitive'
 features = []
 
 [[host-package]]
-name = 'rand_chacha'
-version = '0.2.2'
-crates-io = true
-status = 'transitive'
-features = ['std']
-
-[[host-package]]
 name = 'rand_core'
 version = '0.3.1'
 crates-io = true
@@ -2811,13 +2783,6 @@ version = '0.4.2'
 crates-io = true
 status = 'transitive'
 features = ['alloc', 'std']
-
-[[host-package]]
-name = 'rand_core'
-version = '0.5.1'
-crates-io = true
-status = 'transitive'
-features = ['alloc', 'getrandom', 'std']
 
 [[host-package]]
 name = 'rand_hc'
