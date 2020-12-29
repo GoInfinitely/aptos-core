@@ -9,7 +9,7 @@ license = "Apache-2.0"
 [dependencies]
 # diem dependencies
 move-lang = { path = "../move-lang", version = "0.0.1" }
-spec-lang = { path = "spec-lang", version = "0.1.0" }
+move-model = { path = "../move-model", version = "0.1.0" }
 docgen = { path = "docgen", version = "0.1.0" }
 abigen = { path = "abigen", version = "0.1.0" }
 errmapgen = { path = "errmapgen", version = "0.1.0" }
