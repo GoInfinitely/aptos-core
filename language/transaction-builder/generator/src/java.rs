@@ -122,7 +122,7 @@ fn prepare_doc_string(doc: &str) -> String {
     // Replace subsection titles.
     let doc = regex::Regex::new("##* (.*)\n")
         .unwrap()
-        .replace_all(&doc, "<p><b>$1</b>\n");
+        .replace_all(&doc, "<p><b>$1</b></p>\n");
     // Simulate lists.
     let doc = regex::Regex::new("\n\\* (.*)")
         .unwrap()
