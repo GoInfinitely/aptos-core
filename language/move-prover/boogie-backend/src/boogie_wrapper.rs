@@ -24,7 +24,7 @@ use move_model::{
 use crate::prover_task_runner::{ProverTaskRunner, RunBoogieWithSeeds};
 // DEBUG
 // use backtrace::Backtrace;
-use crate::options::BoogieOptions;
+use boogie_backend_v2::options::BoogieOptions;
 use bytecode::function_target_pipeline::{FunctionTargetsHolder, FunctionVariant};
 use move_model::{
     ast::TempIndex,

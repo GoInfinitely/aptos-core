@@ -21,15 +21,13 @@ use move_model::{
     ty::{PrimitiveType, Type, TypeDisplayContext},
 };
 
-use crate::{
-    boogie_helpers::{
-        boogie_byte_blob, boogie_declare_global, boogie_field_name, boogie_global_declarator,
-        boogie_local_type, boogie_modifies_memory_name, boogie_resource_memory_name,
-        boogie_spec_fun_name, boogie_spec_var_name, boogie_struct_name, boogie_type_value,
-        boogie_type_value_array, boogie_type_value_array_from_strings, boogie_well_formed_expr,
-    },
-    options::BoogieOptions,
+use crate::boogie_helpers::{
+    boogie_byte_blob, boogie_declare_global, boogie_field_name, boogie_global_declarator,
+    boogie_local_type, boogie_modifies_memory_name, boogie_resource_memory_name,
+    boogie_spec_fun_name, boogie_spec_var_name, boogie_struct_name, boogie_type_value,
+    boogie_type_value_array, boogie_type_value_array_from_strings, boogie_well_formed_expr,
 };
+use boogie_backend_v2::options::BoogieOptions;
 use move_model::ast::{MemoryLabel, QuantKind, TempIndex};
 use std::cell::RefCell;
 
@@ -408,9 +406,8 @@ impl<'env> SpecTranslator<'env> {
             }
 
             // Operators which take boxed arguments and deliver unboxed ones
-            Eq | Neq | Pack(..) | WellFormed | EventStoreIncludes | EventStoreIncludedIn => {
-                self.box_value(Call(id, oper, self.box_unbox_vec(args)))
-            }
+            Eq | Neq | Pack(..) | WellFormed | EventStoreIncludes | EventStoreIncludedIn
+            | Identical => self.box_value(Call(id, oper, self.box_unbox_vec(args))),
 
             // Operators which take unboxed arguments and deliver boxed ones
             Index | Global(..) | Select(..) => Call(id, oper, self.box_unbox_vec_unbox_value(args)),
@@ -654,6 +651,7 @@ impl<'env> SpecTranslator<'env> {
             Operation::Le => self.translate_rel_op("<=", args),
             Operation::Gt => self.translate_rel_op(">", args),
             Operation::Ge => self.translate_rel_op(">=", args),
+            Operation::Identical => self.translate_identical(args),
             Operation::Eq => self.translate_eq_neq("$IsEqual", args),
             Operation::Neq => self.translate_eq_neq("!$IsEqual", args),
 
@@ -1150,6 +1148,19 @@ impl<'env> SpecTranslator<'env> {
         emit!(self.writer, ", ");
         self.translate_exp(&args[1]);
         emit!(self.writer, ")");
+    }
+
+    fn translate_identical(&self, args: &[Exp]) {
+        use Exp::*;
+        // If both arguments are &mut temporaries, we just directly make them equal. This allows
+        // a more efficient representation of equality between $Mutation objects. Otherwise
+        // we translate it the default way with automatic reference removal.
+        match (&args[0], &args[1]) {
+            (Temporary(_, idx1), Temporary(_, idx2)) => {
+                emit!(self.writer, "$t{} == $t{}", idx1, idx2);
+            }
+            _ => self.translate_rel_op("==", args),
+        }
     }
 
     fn translate_arith_op(&self, boogie_op: &str, args: &[Exp]) {

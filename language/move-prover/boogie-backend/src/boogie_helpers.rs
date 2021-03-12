@@ -3,7 +3,7 @@
 
 //! Helpers for emitting Boogie code.
 
-use crate::options::BoogieOptions;
+use boogie_backend_v2::options::BoogieOptions;
 use bytecode::function_target::FunctionTarget;
 use itertools::Itertools;
 use move_model::{

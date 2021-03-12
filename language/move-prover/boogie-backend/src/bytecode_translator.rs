@@ -30,15 +30,18 @@ use crate::{
         boogie_modifies_memory_name, boogie_resource_memory_name, boogie_struct_name,
         boogie_type_value, boogie_type_value_array, boogie_type_values, boogie_well_formed_check,
     },
-    options::BoogieOptions,
     spec_translator::SpecTranslator,
 };
+use boogie_backend_v2::options::BoogieOptions;
 use bytecode::{
     function_target_pipeline::FunctionVariant,
     stackless_bytecode::{AbortAction, PropKind},
 };
 use codespan::LineIndex;
-use move_model::{ast::TempIndex, model::Loc};
+use move_model::{
+    ast::TempIndex,
+    model::{Loc, NodeId},
+};
 
 pub struct BoogieTranslator<'env> {
     env: &'env GlobalEnv,
@@ -1252,6 +1255,7 @@ impl<'env> ModuleTranslator<'env> {
                         self.track_return(fun_target, *i, srcs[0]);
                     }
                     TraceAbort => self.track_abort(fun_target, &str_local(srcs[0])),
+                    TraceExp(node_id) => self.track_exp(fun_target, *node_id, srcs[0]),
                     EmitEvent => {
                         let msg = srcs[0];
                         let handle = srcs[1];
@@ -1368,6 +1372,15 @@ impl<'env> ModuleTranslator<'env> {
         emitln!(
             self.writer,
             &boogie_debug_track_return(fun_target, return_idx, &value)
+        );
+    }
+
+    fn track_exp(&self, _fun_target: &FunctionTarget<'_>, node_id: NodeId, tmp: TempIndex) {
+        emitln!(
+            self.writer,
+            "assume {{:print \"$track_exp({}):\", $t{}}} true;",
+            node_id.as_usize(),
+            tmp,
         );
     }
 
