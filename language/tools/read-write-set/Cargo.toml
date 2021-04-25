@@ -12,7 +12,9 @@ edition = "2018"
 [dependencies]
 anyhow = "1.0.38"
 diem-workspace-hack = { path = "../../../common/workspace-hack" }
+move-binary-format = { path = "../../move-binary-format" }
 move-core-types = { path = "../../move-core/types" }
+move-vm-runtime = { path = "../../move-vm/runtime" }
 move-model = { path = "../../move-model" }
 prover_bytecode = { path = "../../move-prover/bytecode", package="bytecode" }
-move-binary-format = { path = "../../move-binary-format" }
+resource-viewer = { path = "../resource-viewer" }
