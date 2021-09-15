@@ -20,51 +20,79 @@ error: post-condition does not hold
    =     at tests/sources/functional/global_vars.move:41
 
 error: precondition does not hold at this call
-   ┌─ tests/sources/functional/global_vars.move:66:9
-   │
-66 │         requires access_verified;
-   │         ^^^^^^^^^^^^^^^^^^^^^^^^^
-   │
-   =     at tests/sources/functional/global_vars.move:74: do_privileged_invalid
-   =         _s = <redacted>
-   =     at tests/sources/functional/global_vars.move:66
+    ┌─ tests/sources/functional/global_vars.move:101:9
+    │
+101 │         requires access_verified;
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    =     at tests/sources/functional/global_vars.move:109: do_privileged_invalid
+    =         _s = <redacted>
+    =     at tests/sources/functional/global_vars.move:101
 
 error: post-condition does not hold
-    ┌─ tests/sources/functional/global_vars.move:102:9
+    ┌─ tests/sources/functional/global_vars.move:137:9
     │
-102 │         ensures type_has_property<u64>;
+137 │         ensures type_has_property<u64>;
     │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
-    =     at tests/sources/functional/global_vars.move:98: expect_property_of_u64_invalid
-    =     at tests/sources/functional/global_vars.move:99: expect_property_of_u64_invalid
-    =     at tests/sources/functional/global_vars.move:86: give_property_to
-    =     at tests/sources/functional/global_vars.move:88
-    =     at tests/sources/functional/global_vars.move:100: expect_property_of_u64_invalid
-    =     at tests/sources/functional/global_vars.move:102
+    =     at tests/sources/functional/global_vars.move:133: expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:134: expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:121: give_property_to
+    =     at tests/sources/functional/global_vars.move:123
+    =     at tests/sources/functional/global_vars.move:135: expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:137
 
 error: global memory invariant does not hold
-    ┌─ tests/sources/functional/global_vars.move:114:5
+    ┌─ tests/sources/functional/global_vars.move:174:5
     │
-114 │     invariant global<R>(@0).v <= limit;
+174 │     invariant global<R>(@0).v <= limit;
     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
-    =     at tests/sources/functional/global_vars.move:136: limit_change_invalid
+    =     at tests/sources/functional/global_vars.move:196: limit_change_invalid
     =         s = <redacted>
-    =     at tests/sources/functional/global_vars.move:137: limit_change_invalid
-    =     at tests/sources/functional/global_vars.move:116: publish
+    =     at tests/sources/functional/global_vars.move:197: limit_change_invalid
+    =     at tests/sources/functional/global_vars.move:176: publish
     =         s = <redacted>
-    =     at tests/sources/functional/global_vars.move:117: publish
-    =     at tests/sources/functional/global_vars.move:118: publish
-    =     at tests/sources/functional/global_vars.move:138: limit_change_invalid
-    =     at tests/sources/functional/global_vars.move:140
-    =     at tests/sources/functional/global_vars.move:114
+    =     at tests/sources/functional/global_vars.move:177: publish
+    =     at tests/sources/functional/global_vars.move:178: publish
+    =     at tests/sources/functional/global_vars.move:198: limit_change_invalid
+    =     at tests/sources/functional/global_vars.move:200
+    =     at tests/sources/functional/global_vars.move:174
+
+error: post-condition does not hold
+   ┌─ tests/sources/functional/global_vars.move:76:9
+   │
+76 │         ensures sum_of_T == 2;
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   │
+   =     at tests/sources/functional/global_vars.move:72: opaque_call_add_sub_invalid
+   =     at tests/sources/functional/global_vars.move:73: opaque_call_add_sub_invalid
+   =     at tests/sources/functional/global_vars.move:53
+   =     at tests/sources/functional/global_vars.move:73: opaque_call_add_sub_invalid
+   =     at tests/sources/functional/global_vars.move:62
+   =     at tests/sources/functional/global_vars.move:73: opaque_call_add_sub_invalid
+   =     at tests/sources/functional/global_vars.move:53
+   =     at tests/sources/functional/global_vars.move:74: opaque_call_add_sub_invalid
+   =     at tests/sources/functional/global_vars.move:76
+
+error: post-condition does not hold
+    ┌─ tests/sources/functional/global_vars.move:161:9
+    │
+161 │         ensures type_has_property<u64>;
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    │
+    =     at tests/sources/functional/global_vars.move:157: opaque_expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:158: opaque_expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:147
+    =     at tests/sources/functional/global_vars.move:159: opaque_expect_property_of_u64_invalid
+    =     at tests/sources/functional/global_vars.move:161
 
 error: global memory invariant does not hold
-    ┌─ tests/sources/functional/global_vars.move:114:5
+    ┌─ tests/sources/functional/global_vars.move:174:5
     │
-114 │     invariant global<R>(@0).v <= limit;
+174 │     invariant global<R>(@0).v <= limit;
     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     │
-    =     at tests/sources/functional/global_vars.move:128: update_invalid
-    =     at tests/sources/functional/global_vars.move:129: update_invalid
-    =     at tests/sources/functional/global_vars.move:114
+    =     at tests/sources/functional/global_vars.move:188: update_invalid
+    =     at tests/sources/functional/global_vars.move:189: update_invalid
+    =     at tests/sources/functional/global_vars.move:174
