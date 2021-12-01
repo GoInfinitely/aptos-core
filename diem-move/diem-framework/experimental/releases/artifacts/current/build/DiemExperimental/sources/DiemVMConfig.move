@@ -1,9 +1,9 @@
 /// This module defines structs and methods to initialize VM configurations,
 /// including different costs of running the VM.
-module DiemFramework::DiemVMConfig {
-    use DiemFramework::DiemConfig::{Self, DiemConfig};
-    use DiemFramework::DiemTimestamp;
-    use DiemFramework::Roles;
+module ExperimentalFramework::DiemVMConfig {
+    use ExperimentalFramework::DiemConfig;
+    use CoreFramework::DiemTimestamp;
+    use CoreFramework::SystemAddresses;
     use Std::Errors;
 
     /// The provided gas constants were inconsistent.
@@ -78,7 +78,7 @@ module DiemFramework::DiemVMConfig {
         DiemTimestamp::assert_genesis();
 
         // The permission "UpdateVMConfig" is granted to DiemRoot [[H11]][PERMISSION].
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
 
         let gas_constants = GasConstants {
             global_memory_per_byte_cost: 4,
@@ -105,35 +105,6 @@ module DiemFramework::DiemVMConfig {
             },
         );
     }
-    spec initialize {
-        let gas_constants = GasConstants {
-            global_memory_per_byte_cost: 4,
-            global_memory_per_byte_write_cost: 9,
-            min_transaction_gas_units: 600,
-            large_transaction_cutoff: 600,
-            intrinsic_gas_per_byte: 8,
-            maximum_number_of_gas_units: 4000000,
-            min_price_per_gas_unit: 0,
-            max_price_per_gas_unit: 10000,
-            max_transaction_size_in_bytes: 4096,
-            gas_unit_scaling_factor: 1000,
-            default_account_size: 800,
-        };
-
-        /// Must abort if the signer does not have the DiemRoot role [[H11]][PERMISSION].
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-
-        include DiemTimestamp::AbortsIfNotGenesis;
-        include DiemConfig::PublishNewConfigAbortsIf<DiemVMConfig>;
-        include DiemConfig::PublishNewConfigEnsures<DiemVMConfig> {
-            payload: DiemVMConfig {
-                gas_schedule: GasSchedule {
-                    instruction_schedule,
-                    native_schedule,
-                    gas_constants,
-                }
-            }};
-    }
 
     public fun set_gas_constants(
         dr_account: &signer,
@@ -150,7 +121,7 @@ module DiemFramework::DiemVMConfig {
         default_account_size: u64,
     ) {
         DiemTimestamp::assert_operating();
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         assert!(
             min_price_per_gas_unit <= max_price_per_gas_unit,
             Errors::invalid_argument(EGAS_CONSTANT_INCONSISTENCY)
@@ -176,67 +147,5 @@ module DiemFramework::DiemVMConfig {
         gas_constants.default_account_size              = default_account_size;
 
         DiemConfig::set(dr_account, config);
-    }
-    spec set_gas_constants {
-        include DiemTimestamp::AbortsIfNotOperating;
-        /// No one can update DiemVMConfig except for the Diem Root account [[H11]][PERMISSION].
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include DiemConfig::SetAbortsIf<DiemVMConfig>{account: dr_account };
-        aborts_if min_price_per_gas_unit > max_price_per_gas_unit with Errors::INVALID_ARGUMENT;
-        aborts_if min_transaction_gas_units > maximum_number_of_gas_units with Errors::INVALID_ARGUMENT;
-        let config = DiemConfig::spec_get_config<DiemVMConfig>();
-        ensures DiemConfig::spec_is_published<DiemVMConfig>();
-        ensures DiemConfig::get<DiemVMConfig>() == DiemVMConfig {
-            gas_schedule: GasSchedule {
-                instruction_schedule: config.gas_schedule.instruction_schedule,
-                native_schedule: config.gas_schedule.native_schedule,
-                gas_constants: GasConstants {
-                        global_memory_per_byte_cost,
-                        global_memory_per_byte_write_cost,
-                        min_transaction_gas_units,
-                        large_transaction_cutoff,
-                        intrinsic_gas_per_byte,
-                        maximum_number_of_gas_units,
-                        min_price_per_gas_unit,
-                        max_price_per_gas_unit,
-                        max_transaction_size_in_bytes,
-                        gas_unit_scaling_factor,
-                        default_account_size,
-                    },
-                }
-            };
-        ensures old(DiemConfig::spec_has_config()) == DiemConfig::spec_has_config();
-    }
-
-    spec module { } // Switch documentation context to module level.
-
-    /// # Initialization
-
-    spec module {
-        invariant [suspendable] DiemTimestamp::is_operating() ==> DiemConfig::spec_is_published<DiemVMConfig>();
-    }
-
-    /// # Access Control
-
-    /// The permission "UpdateVMConfig" is granted to DiemRoot [[H11]][PERMISSION].
-    spec module {
-        invariant [suspendable] forall addr: address
-            where exists<DiemConfig<DiemVMConfig>>(addr): addr == @DiemRoot;
-
-        invariant update [suspendable] old(DiemConfig::spec_is_published<DiemVMConfig>())
-            && DiemConfig::spec_is_published<DiemVMConfig>()
-            && old(DiemConfig::get<DiemVMConfig>()) != DiemConfig::get<DiemVMConfig>()
-                ==> Roles::spec_signed_by_diem_root_role();
-    }
-
-    // TODO: The following is the old style spec, which can removed later.
-    /// No one can update DiemVMConfig except for the Diem Root account [[H11]][PERMISSION].
-    spec schema DiemVMConfigRemainsSame {
-        ensures old(DiemConfig::spec_is_published<DiemVMConfig>()) ==>
-            global<DiemConfig<DiemVMConfig>>(@DiemRoot) ==
-                old(global<DiemConfig<DiemVMConfig>>(@DiemRoot));
-    }
-    spec module {
-        apply DiemVMConfigRemainsSame to * except set_gas_constants;
     }
 }

@@ -3,18 +3,16 @@
 /// later inclusion (by functions in DiemConfig) in a `DiemConfig::DiemConfig<DiemSystem>`
 /// struct (the `Self::ValidatorConfig` in a `DiemConfig::ValidatorInfo` which is a member
 /// of the `DiemSystem::DiemSystem.validators` vector).
-module DiemFramework::ValidatorConfig {
-    use DiemFramework::DiemTimestamp;
-    use Std::Errors;
+module ExperimentalFramework::ValidatorConfig {
+    use CoreFramework::DiemTimestamp;
     use DiemFramework::Signature;
-    use DiemFramework::Roles;
-    use DiemFramework::ValidatorOperatorConfig;
+    use ExperimentalFramework::Roles;
+    use ExperimentalFramework::ValidatorOperatorConfig;
     use Std::Option::{Self, Option};
     use Std::Signer;
-    friend DiemFramework::DiemAccount;
+    use Std::Errors;
 
-    #[test_only]
-    friend DiemFramework::ValidatorConfigTests;
+    friend ExperimentalFramework::ExperimentalAccount;
 
     struct Config has copy, drop, store {
         consensus_pubkey: vector<u8>,
@@ -67,31 +65,9 @@ module DiemFramework::ValidatorConfig {
         });
     }
 
-    spec publish {
-        include PublishAbortsIf;
-        ensures exists_config(Signer::address_of(validator_account));
-    }
-
-    spec schema PublishAbortsIf {
-        validator_account: signer;
-        dr_account: signer;
-        let validator_addr = Signer::address_of(validator_account);
-        include DiemTimestamp::AbortsIfNotOperating;
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include Roles::AbortsIfNotValidator{account: validator_account};
-        aborts_if exists_config(validator_addr)
-            with Errors::ALREADY_PUBLISHED;
-    }
-
     /// Returns true if a ValidatorConfig resource exists under addr.
     fun exists_config(addr: address): bool {
         exists<ValidatorConfig>(addr)
-    }
-
-    /// Describes abort if ValidatorConfig does not exist.
-    spec schema AbortsIfNoValidatorConfig {
-        addr: address;
-        aborts_if !exists_config(addr) with Errors::NOT_PUBLISHED;
     }
 
     ///////////////////////////////////////////////////////////////////////////
@@ -112,35 +88,6 @@ module DiemFramework::ValidatorConfig {
         assert!(exists_config(sender), Errors::not_published(EVALIDATOR_CONFIG));
         (borrow_global_mut<ValidatorConfig>(sender)).operator_account = Option::some(operator_addr);
     }
-    spec set_operator {
-        /// Must abort if the signer does not have the Validator role [[H16]][PERMISSION].
-        include Roles::AbortsIfNotValidator{account: validator_account};
-        include SetOperatorAbortsIf;
-        include SetOperatorEnsures;
-    }
-
-    spec schema SetOperatorAbortsIf {
-        /// Must abort if the signer does not have the Validator role [B24].
-        validator_account: signer;
-        operator_addr: address;
-        let validator_addr = Signer::address_of(validator_account);
-        include Roles::AbortsIfNotValidator{account: validator_account};
-        aborts_if !ValidatorOperatorConfig::has_validator_operator_config(operator_addr)
-            with Errors::INVALID_ARGUMENT;
-        include AbortsIfNoValidatorConfig{addr: validator_addr};
-        aborts_if !ValidatorOperatorConfig::has_validator_operator_config(operator_addr) with Errors::NOT_PUBLISHED;
-    }
-
-    spec schema SetOperatorEnsures {
-        validator_account: signer;
-        operator_addr: address;
-        let validator_addr = Signer::address_of(validator_account);
-        ensures spec_has_operator(validator_addr);
-        ensures get_operator(validator_addr) == operator_addr;
-        /// The signer can only change its own operator account [[H16]][PERMISSION].
-        ensures forall addr: address where addr != validator_addr:
-            global<ValidatorConfig>(addr).operator_account == old(global<ValidatorConfig>(addr).operator_account);
-    }
 
     /// Removes an operator account, setting a corresponding field to Option::none.
     /// The old config is preserved.
@@ -150,18 +97,6 @@ module DiemFramework::ValidatorConfig {
         // Config field remains set
         assert!(exists_config(sender), Errors::not_published(EVALIDATOR_CONFIG));
         (borrow_global_mut<ValidatorConfig>(sender)).operator_account = Option::none();
-    }
-
-    spec remove_operator {
-        /// Must abort if the signer does not have the Validator role [[H16]][PERMISSION].
-        let sender = Signer::address_of(validator_account);
-        include Roles::AbortsIfNotValidator{account: validator_account};
-        include AbortsIfNoValidatorConfig{addr: sender};
-        ensures !spec_has_operator(Signer::address_of(validator_account));
-
-        /// The signer can only change its own operator account [[H16]][PERMISSION].
-        ensures forall addr: address where addr != sender:
-            global<ValidatorConfig>(addr).operator_account == old(global<ValidatorConfig>(addr).operator_account);
     }
 
     ///////////////////////////////////////////////////////////////////////////
@@ -195,29 +130,6 @@ module DiemFramework::ValidatorConfig {
             fullnode_network_addresses,
         });
     }
-    spec set_config {
-        pragma opaque;
-        modifies global<ValidatorConfig>(validator_addr);
-        include SetConfigAbortsIf;
-        ensures is_valid(validator_addr);
-        ensures global<ValidatorConfig>(validator_addr)
-                == update_field(old(global<ValidatorConfig>(validator_addr)),
-                                config,
-                                Option::spec_some(Config {
-                                                 consensus_pubkey,
-                                                 validator_network_addresses,
-                                                 fullnode_network_addresses,
-                                             }));
-    }
-    spec schema SetConfigAbortsIf {
-        validator_operator_account: signer;
-        validator_addr: address;
-        consensus_pubkey: vector<u8>;
-        aborts_if Signer::address_of(validator_operator_account) != get_operator(validator_addr)
-            with Errors::INVALID_ARGUMENT;
-        include AbortsIfGetOperator{addr: validator_addr};
-        aborts_if !Signature::ed25519_validate_pubkey(consensus_pubkey) with Errors::INVALID_ARGUMENT;
-    }
 
     ///////////////////////////////////////////////////////////////////////////
     // Publicly callable APIs: getters
@@ -233,12 +145,6 @@ module DiemFramework::ValidatorConfig {
         exists<ValidatorConfig>(addr) && Option::is_some(&borrow_global<ValidatorConfig>(addr).config)
     }
 
-    spec is_valid {
-        pragma opaque;
-        aborts_if false;
-        ensures result == is_valid(addr);
-    }
-
     /// Get Config
     /// Aborts if there is no ValidatorConfig resource or if its config is empty
     public fun get_config(addr: address): Config acquires ValidatorConfig {
@@ -248,30 +154,12 @@ module DiemFramework::ValidatorConfig {
         *Option::borrow(config)
     }
 
-    spec get_config {
-        pragma opaque;
-        include AbortsIfNoValidatorConfig;
-        aborts_if Option::is_none(global<ValidatorConfig>(addr).config) with Errors::INVALID_ARGUMENT;
-        ensures result == spec_get_config(addr);
-    }
-
-    /// Returns the config published under addr.
-    spec fun spec_get_config(addr: address): Config {
-        Option::borrow(global<ValidatorConfig>(addr).config)
-    }
-
     /// Get validator's account human name
     /// Aborts if there is no ValidatorConfig resource
     public fun get_human_name(addr: address): vector<u8> acquires ValidatorConfig {
         assert!(exists<ValidatorConfig>(addr), Errors::not_published(EVALIDATOR_CONFIG));
         let t_ref = borrow_global<ValidatorConfig>(addr);
         *&t_ref.human_name
-    }
-
-    spec get_human_name {
-        pragma opaque;
-        include AbortsIfNoValidatorConfig;
-        ensures result == get_human_name(addr);
     }
 
     /// Get operator's account
@@ -284,18 +172,6 @@ module DiemFramework::ValidatorConfig {
         *Option::borrow(&t_ref.operator_account)
     }
 
-    spec get_operator {
-        pragma opaque;
-        include AbortsIfGetOperator;
-        ensures result == get_operator(addr);
-    }
-
-    spec schema AbortsIfGetOperator {
-        addr: address;
-        include AbortsIfNoValidatorConfig;
-        aborts_if !spec_has_operator(addr) with Errors::INVALID_ARGUMENT;
-    }
-
     /// Get consensus_pubkey from Config
     /// Never aborts
     public fun get_consensus_pubkey(config_ref: &Config): &vector<u8> {
@@ -306,57 +182,5 @@ module DiemFramework::ValidatorConfig {
     /// Never aborts
     public fun get_validator_network_addresses(config_ref: &Config): &vector<u8> {
         &config_ref.validator_network_addresses
-    }
-
-    spec module {} // Switch documentation context to module level.
-
-    spec module {
-        pragma aborts_if_is_strict;
-    }
-
-    /// # Access Control
-
-    /// The permission "{Set,Remove}ValidatorOperator(addr)" is granted to Validator [[H16]][PERMISSION]
-    spec module {
-        invariant update forall a: address where old(exists<ValidatorConfig>(a)) && exists<ValidatorConfig>(a):
-            old(global<ValidatorConfig>(a).operator_account) != global<ValidatorConfig>(a).operator_account
-                ==> Signer::is_txn_signer_addr(a) && Roles::spec_has_validator_role_addr(a);
-    }
-
-    /// # Validity of Validators
-
-    /// See comment on `ValidatorConfig::set_config` -- DiemSystem depends on this.
-    spec module {
-        /// A validator stays valid once it becomes valid.
-        invariant update
-            forall validator: address where old(is_valid(validator)): is_valid(validator);
-    }
-
-    /// # Consistency Between Resources and Roles
-
-    spec module {
-
-        /// Every address that has a ValidatorConfig also has a validator role.
-        invariant forall addr: address where exists_config(addr):
-            Roles::spec_has_validator_role_addr(addr);
-
-        /// DIP-6 Property: If address has a ValidatorConfig, it has a validator role.  This invariant is useful
-        /// in DiemSystem so we don't have to check whether every validator address has a validator role.
-        invariant forall addr: address where exists_config(addr):
-            Roles::spec_has_validator_role_addr(addr);
-
-        /// DIP-6 Property: Every address that is_valid (meaning it has a ValidatorConfig with
-        /// a config option that is "some") has a validator role. This is a trivial consequence
-        /// of the previous invariant, but it is not inductive and can't be proved without the
-        /// previous one as a helper.
-        invariant forall addr: address where is_valid(addr):
-            Roles::spec_has_validator_role_addr(addr);
-    }
-
-    /// # Helper Function
-
-    /// Returns true if addr has an operator account.
-    spec fun spec_has_operator(addr: address): bool {
-        Option::is_some(global<ValidatorConfig>(addr).operator_account)
     }
 }

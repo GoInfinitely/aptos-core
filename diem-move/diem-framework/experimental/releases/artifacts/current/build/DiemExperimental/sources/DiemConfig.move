@@ -1,18 +1,16 @@
 /// Publishes configuration information for validators, and issues reconfiguration events
 /// to synchronize configuration changes for the validators.
-module DiemFramework::DiemConfig {
-    use DiemFramework::CoreAddresses;
-    use DiemFramework::DiemTimestamp;
-    use DiemFramework::Roles;
+module ExperimentalFramework::DiemConfig {
+    use CoreFramework::SystemAddresses;
+    use CoreFramework::DiemTimestamp;
     use Std::Errors;
     use Std::Event;
     use Std::Signer;
-    friend DiemFramework::ParallelExecutionConfig;
-    friend DiemFramework::RegisteredCurrencies;
-    friend DiemFramework::DiemTransactionPublishingOption;
-    friend DiemFramework::DiemVMConfig;
-    friend DiemFramework::DiemSystem;
-    friend DiemFramework::DiemConsensusConfig;
+
+    friend ExperimentalFramework::DiemVMConfig;
+    friend ExperimentalFramework::DiemSystem;
+    friend ExperimentalFramework::DiemConsensusConfig;
+    friend ExperimentalFramework::ParallelExecutionConfig;
 
     /// A generic singleton resource that holds a value of a specific type.
     struct DiemConfig<Config: copy + drop + store> has key, store {
@@ -59,7 +57,7 @@ module DiemFramework::DiemConfig {
         dr_account: &signer,
     ) {
         DiemTimestamp::assert_genesis();
-        CoreAddresses::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         assert!(!exists<Configuration>(@DiemRoot), Errors::already_published(ECONFIGURATION));
         move_to<Configuration>(
             dr_account,
@@ -70,26 +68,6 @@ module DiemFramework::DiemConfig {
             }
         );
     }
-    spec initialize {
-        pragma opaque;
-        include InitializeAbortsIf;
-        include InitializeEnsures;
-        modifies global<Configuration>(@DiemRoot);
-        modifies global<Event::EventHandleGenerator>(Signer::address_of(dr_account));
-    }
-    spec schema InitializeAbortsIf {
-        dr_account: signer;
-        include DiemTimestamp::AbortsIfNotGenesis;
-        include CoreAddresses::AbortsIfNotDiemRoot{account: dr_account};
-        aborts_if spec_has_config() with Errors::ALREADY_PUBLISHED;
-    }
-    spec schema InitializeEnsures {
-        ensures spec_has_config();
-        let post post_config = global<Configuration>(@DiemRoot);
-        ensures post_config.epoch == 0;
-        ensures post_config.last_reconfiguration_time == 0;
-    }
-
 
     /// Returns a copy of `Config` value stored under `addr`.
     public fun get<Config: copy + drop + store>(): Config
@@ -97,14 +75,6 @@ module DiemFramework::DiemConfig {
         let addr = @DiemRoot;
         assert!(exists<DiemConfig<Config>>(addr), Errors::not_published(EDIEM_CONFIG));
         *&borrow_global<DiemConfig<Config>>(addr).payload
-    }
-    spec get {
-        pragma opaque;
-        include AbortsIfNotPublished<Config>;
-        ensures result == get<Config>();
-    }
-    spec schema AbortsIfNotPublished<Config> {
-        aborts_if !exists<DiemConfig<Config>>(@DiemRoot) with Errors::NOT_PUBLISHED;
     }
 
     /// Set a config item to a new value with the default capability stored under config address and trigger a
@@ -123,32 +93,6 @@ module DiemFramework::DiemConfig {
 
         reconfigure_();
     }
-    spec set {
-        pragma opaque;
-        pragma delegate_invariants_to_caller;
-        requires DiemTimestamp::is_operating() ==> spec_has_config();
-        modifies global<Configuration>(@DiemRoot);
-        modifies global<DiemConfig<Config>>(@DiemRoot);
-        include SetAbortsIf<Config>;
-        include SetEnsures<Config>;
-    }
-    spec schema SetAbortsIf<Config> {
-        account: signer;
-        include AbortsIfNotModifiable<Config>;
-        include AbortsIfNotPublished<Config>;
-        include ReconfigureAbortsIf;
-    }
-    spec schema AbortsIfNotModifiable<Config> {
-        account: signer;
-        aborts_if !exists<ModifyConfigCapability<Config>>(Signer::address_of(account))
-            with Errors::REQUIRES_CAPABILITY;
-    }
-    spec schema SetEnsures<Config> {
-        payload: Config;
-        ensures spec_is_published<Config>();
-        ensures get<Config>() == payload;
-        ensures old(spec_has_config()) == spec_has_config();
-    }
 
     /// Set a config item to a new value and trigger a reconfiguration. This function
     /// requires a reference to a `ModifyConfigCapability`, which is returned when the
@@ -166,17 +110,6 @@ module DiemFramework::DiemConfig {
         config.payload = payload;
         reconfigure_();
     }
-    spec set_with_capability_and_reconfigure {
-        pragma opaque;
-        pragma delegate_invariants_to_caller;
-        requires DiemTimestamp::is_operating() ==> spec_has_config();
-        modifies global<Configuration>(@DiemRoot);
-        include AbortsIfNotPublished<Config>;
-        include ReconfigureAbortsIf;
-        modifies global<DiemConfig<Config>>(@DiemRoot);
-        include SetEnsures<Config>;
-        include ReconfigureEmits;
-    }
 
     /// Private function to temporarily halt reconfiguration.
     /// This function should only be used for offline WriteSet generation purpose and should never be invoked on chain.
@@ -185,7 +118,7 @@ module DiemFramework::DiemConfig {
             Signer::address_of(dr_account) == @DiemRoot,
             Errors::requires_address(EDIEM_CONFIG)
         );
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         assert!(reconfiguration_enabled(), Errors::invalid_state(ECONFIGURATION));
         move_to(dr_account, DisableReconfiguration {} )
     }
@@ -197,7 +130,7 @@ module DiemFramework::DiemConfig {
             Signer::address_of(dr_account) == @DiemRoot,
             Errors::requires_address(EDIEM_CONFIG)
         );
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
 
         assert!(!reconfiguration_enabled(), Errors::invalid_state(ECONFIGURATION));
         DisableReconfiguration {} = move_from<DisableReconfiguration>(Signer::address_of(dr_account));
@@ -215,24 +148,13 @@ module DiemFramework::DiemConfig {
         dr_account: &signer,
         payload: Config,
     ): ModifyConfigCapability<Config> {
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         assert!(
             !exists<DiemConfig<Config>>(Signer::address_of(dr_account)),
             Errors::already_published(EDIEM_CONFIG)
         );
         move_to(dr_account, DiemConfig { payload });
         ModifyConfigCapability<Config> {}
-    }
-    spec publish_new_config_and_get_capability {
-        pragma opaque;
-        pragma delegate_invariants_to_caller;
-        modifies global<DiemConfig<Config>>(@DiemRoot);
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include AbortsIfPublished<Config>;
-        include SetEnsures<Config>;
-    }
-    spec schema AbortsIfPublished<Config> {
-        aborts_if exists<DiemConfig<Config>>(@DiemRoot) with Errors::ALREADY_PUBLISHED;
     }
 
     /// Publish a new config item. Only Diem root can modify such config.
@@ -249,41 +171,13 @@ module DiemFramework::DiemConfig {
         );
         move_to(dr_account, capability);
     }
-    spec publish_new_config {
-        pragma opaque;
-        pragma delegate_invariants_to_caller;
-        modifies global<DiemConfig<Config>>(@DiemRoot);
-        modifies global<ModifyConfigCapability<Config>>(@DiemRoot);
-        include PublishNewConfigAbortsIf<Config>;
-        include PublishNewConfigEnsures<Config>;
-    }
-    spec schema PublishNewConfigAbortsIf<Config> {
-        dr_account: signer;
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        aborts_if spec_is_published<Config>();
-        aborts_if exists<ModifyConfigCapability<Config>>(Signer::address_of(dr_account));
-    }
-    spec schema PublishNewConfigEnsures<Config> {
-        dr_account: signer;
-        payload: Config;
-        include SetEnsures<Config>;
-        ensures exists<ModifyConfigCapability<Config>>(Signer::address_of(dr_account));
-    }
 
     /// Signal validators to start using new configuration. Must be called by Diem root.
     public fun reconfigure(
         dr_account: &signer,
     ) acquires Configuration {
-        Roles::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         reconfigure_();
-    }
-    spec reconfigure {
-        pragma opaque;
-        modifies global<Configuration>(@DiemRoot);
-        ensures old(spec_has_config()) == spec_has_config();
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include ReconfigureAbortsIf;
-        include ReconfigureEmits;
     }
 
     /// Private function to do reconfiguration.  Updates reconfiguration status resource
@@ -324,64 +218,6 @@ module DiemFramework::DiemConfig {
             },
         );
     }
-    spec fun spec_reconfigure_omitted(): bool {
-       DiemTimestamp::is_genesis() || DiemTimestamp::spec_now_microseconds() == 0 || !reconfiguration_enabled()
-    }
-    spec reconfigure_ {
-        pragma opaque;
-        modifies global<Configuration>(@DiemRoot);
-        requires DiemTimestamp::is_operating() ==> spec_has_config();
-        ensures old(spec_has_config()) == spec_has_config();
-        let config = global<Configuration>(@DiemRoot);
-        let post post_config = global<Configuration>(@DiemRoot);
-        let now = DiemTimestamp::spec_now_microseconds();
-        let post post_now = DiemTimestamp::spec_now_microseconds();
-
-        include !spec_reconfigure_omitted() || (config.last_reconfiguration_time == now)
-            ==> InternalReconfigureAbortsIf && ReconfigureAbortsIf;
-
-        ensures spec_reconfigure_omitted() || (config.last_reconfiguration_time == now)
-            ==> post_config == config;
-
-        ensures !(spec_reconfigure_omitted() || (config.last_reconfiguration_time == now))
-            ==> post_config ==
-                update_field(
-                update_field(config,
-                    epoch, config.epoch + 1),
-                    last_reconfiguration_time, post_now);
-        include ReconfigureEmits;
-    }
-    /// The following schema describes aborts conditions which we do not want to be propagated to the verification
-    /// of callers, and which are therefore marked as `concrete` to be only verified against the implementation.
-    /// These conditions are unlikely to happen in reality, and excluding them avoids formal noise.
-    spec schema InternalReconfigureAbortsIf {
-        let config = global<Configuration>(@DiemRoot);
-        let current_time = DiemTimestamp::spec_now_microseconds();
-        aborts_if [concrete] current_time < config.last_reconfiguration_time with Errors::INVALID_STATE;
-        aborts_if [concrete] config.epoch == MAX_U64
-            && current_time != config.last_reconfiguration_time with EXECUTION_FAILURE;
-    }
-    /// This schema is to be used by callers of `reconfigure`
-    spec schema ReconfigureAbortsIf {
-        let config = global<Configuration>(@DiemRoot);
-        let current_time = DiemTimestamp::spec_now_microseconds();
-        aborts_if DiemTimestamp::is_operating()
-            && reconfiguration_enabled()
-            && DiemTimestamp::spec_now_microseconds() > 0
-            && config.epoch < MAX_U64
-            && current_time < config.last_reconfiguration_time
-                with Errors::INVALID_STATE;
-    }
-    spec schema ReconfigureEmits {
-        let config = global<Configuration>(@DiemRoot);
-        let post post_config = global<Configuration>(@DiemRoot);
-        let post now = DiemTimestamp::spec_now_microseconds();
-        let post msg = NewEpochEvent {
-            epoch: post_config.epoch,
-        };
-        let handle = config.events;
-        emits msg to handle if (!spec_reconfigure_omitted() && now != config.last_reconfiguration_time);
-    }
 
     /// Emit a `NewEpochEvent` event. This function will be invoked by genesis directly to generate the very first
     /// reconfiguration event.
@@ -398,73 +234,4 @@ module DiemFramework::DiemConfig {
             },
         );
     }
-    spec emit_genesis_reconfiguration_event {
-        let post config = global<Configuration>(@DiemRoot);
-        let post handle = config.events;
-        let post msg = NewEpochEvent {
-                epoch: config.epoch,
-        };
-        emits msg to handle;
-    }
-
-    // =================================================================
-    // Test-only functions
-
-    #[test_only]
-    public fun set_for_testing<Config: copy + drop + store>(account: &signer, payload: Config)
-    acquires DiemConfig, Configuration {
-        set(account, payload)
-    }
-
-    #[test_only]
-    public fun publish_new_config_for_testing<Config: copy + drop + store>(
-        dr_account: &signer,
-        payload: Config
-    ) {
-        publish_new_config(dr_account, payload);
-    }
-
-    // =================================================================
-    // Module Specification
-
-    spec module {} // Switch to module documentation context
-
-    /// # Initialization
-    spec module {
-        /// After genesis, the `Configuration` is published.
-        invariant [suspendable] DiemTimestamp::is_operating() ==> spec_has_config();
-    }
-
-    /// # Invariants
-    spec module {
-        /// Configurations are only stored at the diem root address.
-        invariant<ConfigType>
-            forall config_address: address where exists<DiemConfig<ConfigType>>(config_address):
-                config_address == @DiemRoot;
-
-        /// Published configurations are persistent.
-        invariant<ConfigType> update
-            old(spec_is_published<ConfigType>()) ==> spec_is_published<ConfigType>();
-
-        /// If `ModifyConfigCapability<Config>` is published, it is persistent.
-        invariant<ConfigType> update
-            old(exists<ModifyConfigCapability<ConfigType>>(@DiemRoot)) ==>
-                exists<ModifyConfigCapability<ConfigType>>(@DiemRoot);
-    }
-
-    /// # Helper Functions
-    spec module {
-        fun spec_has_config(): bool {
-            exists<Configuration>(@DiemRoot)
-        }
-
-        fun spec_is_published<Config>(): bool {
-            exists<DiemConfig<Config>>(@DiemRoot)
-        }
-
-        fun spec_get_config<Config>(): Config {
-            global<DiemConfig<Config>>(@DiemRoot).payload
-        }
-    }
-
 }

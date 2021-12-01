@@ -11,10 +11,12 @@
 /// genesis (`Self::assert_operating`). These are essentially distinct states of the system. Specifically,
 /// if `Self::assert_operating` succeeds, assumptions about invariants over the global state can be made
 /// which reflect that the system has been successfully initialized.
-module DiemFramework::DiemTimestamp {
-    use DiemFramework::CoreAddresses;
+module CoreFramework::DiemTimestamp {
+    use CoreFramework::SystemAddresses;
+    use Std::Signer;
     use Std::Errors;
-    friend DiemFramework::Genesis;
+
+    friend CoreFramework::CoreGenesis;
 
     /// A singleton resource holding the current Unix time in microseconds
     struct CurrentTimeMicroseconds has key {
@@ -35,18 +37,18 @@ module DiemFramework::DiemTimestamp {
     /// account.
     public(friend) fun set_time_has_started(dr_account: &signer) {
         assert_genesis();
-        CoreAddresses::assert_diem_root(dr_account);
+        SystemAddresses::assert_core_resource(dr_account);
         let timer = CurrentTimeMicroseconds { microseconds: 0 };
         move_to(dr_account, timer);
     }
-    spec set_time_has_started {
+     spec set_time_has_started {
         /// This function can't be verified on its own and has to be verified in the context of Genesis execution.
         ///
         /// After time has started, all invariants guarded by `DiemTimestamp::is_operating` will become activated
         /// and need to hold.
         pragma delegate_invariants_to_caller;
         include AbortsIfNotGenesis;
-        include CoreAddresses::AbortsIfNotDiemRoot{account: dr_account};
+        include SystemAddresses::AbortsIfNotCoreResource{addr: Signer::address_of(dr_account)};
         ensures is_operating();
     }
 
@@ -71,9 +73,9 @@ module DiemFramework::DiemTimestamp {
     ) acquires CurrentTimeMicroseconds {
         assert_operating();
         // Can only be invoked by DiemVM signer.
-        CoreAddresses::assert_vm(account);
+        SystemAddresses::assert_vm(account);
 
-        let global_timer = borrow_global_mut<CurrentTimeMicroseconds>(@DiemRoot);
+        let global_timer = borrow_global_mut<CurrentTimeMicroseconds>(@CoreResources);
         let now = global_timer.microseconds;
         if (proposer == @VMReserved) {
             // NIL block with null address as proposer. Timestamp must be equal.
@@ -86,14 +88,14 @@ module DiemFramework::DiemTimestamp {
     }
     spec update_global_time {
         pragma opaque;
-        modifies global<CurrentTimeMicroseconds>(@DiemRoot);
+        modifies global<CurrentTimeMicroseconds>(@CoreResources);
 
         let now = spec_now_microseconds();
         let post post_now = spec_now_microseconds();
 
         /// Conditions unique for abstract and concrete version of this function.
         include AbortsIfNotOperating;
-        include CoreAddresses::AbortsIfNotVM;
+        include SystemAddresses::AbortsIfNotVM;
         ensures post_now == timestamp;
 
         /// Conditions we only check for the implementation, but do not pass to the caller.
@@ -110,7 +112,7 @@ module DiemFramework::DiemTimestamp {
     /// Gets the current time in microseconds.
     public fun now_microseconds(): u64 acquires CurrentTimeMicroseconds {
         assert_operating();
-        borrow_global<CurrentTimeMicroseconds>(@DiemRoot).microseconds
+        borrow_global<CurrentTimeMicroseconds>(@CoreResources).microseconds
     }
     spec now_microseconds {
         pragma opaque;
@@ -118,7 +120,7 @@ module DiemFramework::DiemTimestamp {
         ensures result == spec_now_microseconds();
     }
     spec fun spec_now_microseconds(): u64 {
-        global<CurrentTimeMicroseconds>(@DiemRoot).microseconds
+        global<CurrentTimeMicroseconds>(@CoreResources).microseconds
     }
 
     /// Gets the current time in seconds.
@@ -136,7 +138,7 @@ module DiemFramework::DiemTimestamp {
 
     /// Helper function to determine if Diem is in genesis state.
     public fun is_genesis(): bool {
-        !exists<CurrentTimeMicroseconds>(@DiemRoot)
+        !exists<CurrentTimeMicroseconds>(@CoreResources)
     }
 
     /// Helper function to assert genesis state.
@@ -148,15 +150,14 @@ module DiemFramework::DiemTimestamp {
         include AbortsIfNotGenesis;
     }
 
-    /// Helper schema to specify that a function aborts if not in genesis.
-    spec schema AbortsIfNotGenesis {
-        aborts_if !is_genesis() with Errors::INVALID_STATE;
-    }
-
     /// Helper function to determine if Diem is operating. This is the same as `!is_genesis()` and is provided
     /// for convenience. Testing `is_operating()` is more frequent than `is_genesis()`.
     public fun is_operating(): bool {
-        exists<CurrentTimeMicroseconds>(@DiemRoot)
+        exists<CurrentTimeMicroseconds>(@CoreResources)
+    }
+    /// Helper schema to specify that a function aborts if not in genesis.
+    spec schema AbortsIfNotGenesis {
+        aborts_if !is_genesis() with Errors::INVALID_STATE;
     }
 
     /// Helper function to assert operating (!genesis) state.
@@ -179,7 +180,7 @@ module DiemFramework::DiemTimestamp {
 
     spec module {
         /// After genesis, `CurrentTimeMicroseconds` is published forever
-        invariant is_operating() ==> exists<CurrentTimeMicroseconds>(@DiemRoot);
+        invariant is_operating() ==> exists<CurrentTimeMicroseconds>(@CoreResources);
 
         /// After genesis, time progresses monotonically.
         invariant update
@@ -191,5 +192,4 @@ module DiemFramework::DiemTimestamp {
         /// to never abort.
         pragma aborts_if_is_strict;
     }
-
 }

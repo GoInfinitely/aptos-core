@@ -1,16 +1,11 @@
 /// Stores the string name of a ValidatorOperator account.
-module DiemFramework::ValidatorOperatorConfig {
+module ExperimentalFramework::ValidatorOperatorConfig {
+    use ExperimentalFramework::Roles;
+    use CoreFramework::DiemTimestamp;
     use Std::Errors;
     use Std::Signer;
-    use DiemFramework::Roles;
-    use DiemFramework::DiemTimestamp;
-    friend DiemFramework::DiemAccount;
 
-    #[test_only]
-    friend DiemFramework::ValidatorOperatorConfigTests;
-
-    #[test_only]
-    friend DiemFramework::ValidatorConfigTests;
+    friend ExperimentalFramework::ExperimentalAccount;
 
     struct ValidatorOperatorConfig has key {
         /// The human readable name of this entity. Immutable.
@@ -37,23 +32,6 @@ module DiemFramework::ValidatorOperatorConfig {
             human_name,
         });
     }
-    spec publish {
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include Roles::AbortsIfNotValidatorOperator{account: validator_operator_account};
-        include PublishAbortsIf;
-        ensures has_validator_operator_config(Signer::address_of(validator_operator_account));
-    }
-
-    spec schema PublishAbortsIf {
-        validator_operator_account: signer;
-        dr_account: signer;
-        let validator_operator_addr = Signer::address_of(validator_operator_account);
-        include DiemTimestamp::AbortsIfNotOperating;
-        include Roles::AbortsIfNotDiemRoot{account: dr_account};
-        include Roles::AbortsIfNotValidatorOperator{account: validator_operator_account};
-        aborts_if has_validator_operator_config(validator_operator_addr)
-            with Errors::ALREADY_PUBLISHED;
-    }
 
     /// Get validator's account human name
     /// Aborts if there is no ValidatorOperatorConfig resource
@@ -61,32 +39,8 @@ module DiemFramework::ValidatorOperatorConfig {
         assert!(has_validator_operator_config(validator_operator_addr), Errors::not_published(EVALIDATOR_OPERATOR_CONFIG));
         *&borrow_global<ValidatorOperatorConfig>(validator_operator_addr).human_name
     }
-    spec get_human_name {
-        pragma opaque;
-        aborts_if !has_validator_operator_config(validator_operator_addr) with Errors::NOT_PUBLISHED;
-        ensures result == get_human_name(validator_operator_addr);
-    }
+
     public fun has_validator_operator_config(validator_operator_addr: address): bool {
         exists<ValidatorOperatorConfig>(validator_operator_addr)
     }
-    spec has_validator_operator_config {
-        ensures result == has_validator_operator_config(validator_operator_addr);
-    }
-
-    spec module {} // switch documentation context back to module level
-
-    /// # Consistency Between Resources and Roles
-
-    /// If an address has a ValidatorOperatorConfig resource, it has a validator operator role.
-    spec module {
-        invariant forall addr: address where has_validator_operator_config(addr):
-            Roles::spec_has_validator_operator_role_addr(addr);
-    }
-
-    /// # Persistence
-    spec module {
-        invariant update forall addr: address where old(exists<ValidatorOperatorConfig>(addr)):
-            exists<ValidatorOperatorConfig>(addr);
-    }
-
 }
