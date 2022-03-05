@@ -12,7 +12,7 @@
 
 #![allow(clippy::unnecessary_wraps)]
 #![allow(unused_imports)]
-use diem_types::{
+use aptos_types::{
     account_address::AccountAddress,
     transaction::{Script, ScriptFunction, TransactionArgument, TransactionPayload, VecBytes},
 };
@@ -654,7 +654,7 @@ pub enum ScriptCall {
     /// `DualAttestation::get_cur_microdiem_limit` XDX and `payer` and `payee` are distinct VASPs.
     /// However, a transaction sender can opt in to dual attestation even when it is not required
     /// (e.g., a DesignatedDealer -> VASP payment) by providing a non-empty `metadata_signature`.
-    /// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+    /// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
     ///
     /// ## Events
     /// Successful execution of this script emits two events:
@@ -2226,7 +2226,7 @@ pub enum ScriptFunctionCall {
     /// Transfers `amount` coins of type `Currency` from `payer` to `payee` with (optional) associated
     /// `metadata`.
     /// Dual attestation is not applied to this script as payee is also a signer of the transaction.
-    /// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+    /// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
     ///
     /// # Events
     /// Successful execution of this script emits two events:
@@ -2284,7 +2284,7 @@ pub enum ScriptFunctionCall {
     /// `DualAttestation::get_cur_microdiem_limit` XDX and `payer` and `payee` are distinct VASPs.
     /// However, a transaction sender can opt in to dual attestation even when it is not required
     /// (e.g., a DesignatedDealer -> VASP payment) by providing a non-empty `metadata_signature`.
-    /// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+    /// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
     ///
     /// # Events
     /// Successful execution of this script emits two events:
@@ -4769,7 +4769,7 @@ pub fn encode_opt_in_to_crsn_script_function(crsn_size: u64) -> TransactionPaylo
 /// Transfers `amount` coins of type `Currency` from `payer` to `payee` with (optional) associated
 /// `metadata`.
 /// Dual attestation is not applied to this script as payee is also a signer of the transaction.
-/// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+/// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
 ///
 /// # Events
 /// Successful execution of this script emits two events:
@@ -4840,7 +4840,7 @@ pub fn encode_peer_to_peer_by_signers_script_function(
 /// `DualAttestation::get_cur_microdiem_limit` XDX and `payer` and `payee` are distinct VASPs.
 /// However, a transaction sender can opt in to dual attestation even when it is not required
 /// (e.g., a DesignatedDealer -> VASP payment) by providing a non-empty `metadata_signature`.
-/// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+/// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
 ///
 /// # Events
 /// Successful execution of this script emits two events:
@@ -6770,7 +6770,7 @@ pub fn encode_freeze_account_script(
 /// `DualAttestation::get_cur_microdiem_limit` XDX and `payer` and `payee` are distinct VASPs.
 /// However, a transaction sender can opt in to dual attestation even when it is not required
 /// (e.g., a DesignatedDealer -> VASP payment) by providing a non-empty `metadata_signature`.
-/// Standardized `metadata` BCS format can be found in `diem_types::transaction::metadata::Metadata`.
+/// Standardized `metadata` BCS format can be found in `aptos_types::transaction::metadata::Metadata`.
 ///
 /// ## Events
 /// Successful execution of this script emits two events:
