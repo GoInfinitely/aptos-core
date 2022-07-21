@@ -4,12 +4,12 @@
 
 //# run --script --signers Alice  --args @Bob 100
 script {
-    use AptosFramework::Coin;
-    use AptosFramework::TestCoin::TestCoin;
+    use aptos_framework::coin;
+    use aptos_framework::test_coin::TestCoin;
 
     fun main(sender: &signer, receiver: address, amount: u64) {
-        Coin::transfer<TestCoin>(sender, receiver, amount);
+        coin::transfer<TestCoin>(sender, receiver, amount);
     }
 }
 
-//# view --address Bob  --resource 0x1::Coin::CoinStore<0x1::TestCoin::TestCoin>
+//# view --address Bob  --resource 0x1::coin::CoinStore<0x1::test_coin::TestCoin>
