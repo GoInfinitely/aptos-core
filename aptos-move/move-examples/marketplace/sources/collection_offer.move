@@ -42,7 +42,7 @@ module collection_offer {
     // Core data structures
 
     #[resource_group_member(group = aptos_framework::object::ObjectGroup)]
-    /// Create a limed lifetime offer to buy tokens from a collection. The collection and
+    /// Create a timed offer to buy tokens from a collection. The collection and
     /// assets used to buy are stored in other resources within the object.
     struct CollectionOffer has key {
         fee_schedule: Object<FeeSchedule>,
