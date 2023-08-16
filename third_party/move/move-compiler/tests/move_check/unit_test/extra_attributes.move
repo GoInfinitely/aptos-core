@@ -23,5 +23,4 @@ module 0x1::m {
     #[test]
     #[expected_failure(major_status=4016, minor_code=0, location=Self)]
     fun t4() { }
-
 }
