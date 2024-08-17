@@ -1,9 +1,2 @@
 
-============ bytecode verification failed ========
-
-Diagnostics:
-bug: bytecode verification failed with unexpected status code `MOVELOC_EXISTS_BORROW_ERROR`. This is a compiler bug, consider reporting it.
-  ┌─ tests/reference-safety/v1-borrow-tests/copy_loc_borrowed.move:6:9
-  │
-6 │         x + copy x;
-  │         ^^^^^^^^^^
+============ bytecode verification succeeded ========
