@@ -1,0 +1,2230 @@
+// -- Model dump before first bytecode pipeline
+module 0x42::constants {
+    public fun test_i128(): 0x1::i128::I128 {
+        {
+          let a_ann: 0x1::i128::I128 = i128::pack(0);
+          {
+            let b_ann: 0x1::i128::I128 = i128::pack(1);
+            {
+              let c_ann: 0x1::i128::I128 = i128::pack(340282366920938463463374607431768211455);
+              {
+                let d_ann: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105727);
+                {
+                  let e_ann: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105728);
+                  {
+                    let a: 0x1::i128::I128 = i128::pack(0);
+                    {
+                      let b: 0x1::i128::I128 = i128::pack(1);
+                      {
+                        let c: 0x1::i128::I128 = i128::pack(340282366920938463463374607431768211455);
+                        {
+                          let d: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105727);
+                          {
+                            let e: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105728);
+                            {
+                              let (x: 0x1::i128::I128, y: 0x1::i128::I128, z: 0x1::i128::I128): (i128, i128, i128) = Tuple(i128::pack(340282366920938463463374607431768211455), i128::pack(340282366920938463463374607431768211454), i128::pack(340282366920938463463374607431768211453));
+                              i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::pack(0), i128::pack(1)), i128::pack(1)), i128::pack(340282366920938463463374607431768211455)), i128::pack(340282366920938463463374607431768211455)), i128::pack(170141183460469231731687303715884105727)), i128::pack(170141183460469231731687303715884105727)), i128::pack(170141183460469231731687303715884105728)), i128::pack(170141183460469231731687303715884105728)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+    }
+    public fun test_i64(): 0x1::i64::I64 {
+        {
+          let a_ann: 0x1::i64::I64 = i64::pack(0);
+          {
+            let b_ann: 0x1::i64::I64 = i64::pack(1);
+            {
+              let c_ann: 0x1::i64::I64 = i64::pack(18446744073709551615);
+              {
+                let d_ann: 0x1::i64::I64 = i64::pack(9223372036854775807);
+                {
+                  let e_ann: 0x1::i64::I64 = i64::pack(9223372036854775808);
+                  {
+                    let a: 0x1::i64::I64 = i64::pack(0);
+                    {
+                      let b: 0x1::i64::I64 = i64::pack(1);
+                      {
+                        let c: 0x1::i64::I64 = i64::pack(18446744073709551615);
+                        {
+                          let d: 0x1::i64::I64 = i64::pack(9223372036854775807);
+                          {
+                            let e: 0x1::i64::I64 = i64::pack(9223372036854775808);
+                            {
+                              let (x: 0x1::i64::I64, y: 0x1::i64::I64, z: 0x1::i64::I64): (i64, i64, i64) = Tuple(i64::pack(18446744073709551615), i64::pack(18446744073709551614), i64::pack(18446744073709551613));
+                              i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::pack(0), i64::pack(1)), i64::pack(1)), i64::pack(18446744073709551615)), i64::pack(18446744073709551615)), i64::pack(9223372036854775807)), i64::pack(9223372036854775807)), i64::pack(9223372036854775808)), i64::pack(9223372036854775808)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+    }
+} // end 0x42::constants
+
+// -- Sourcified model before first bytecode pipeline
+module 0x42::constants {
+    public fun test_i128(): 0x1::i128::I128 {
+        let a_ann = 0x1::i128::pack(0u128);
+        let b_ann = 0x1::i128::pack(1u128);
+        let c_ann = 0x1::i128::pack(340282366920938463463374607431768211455u128);
+        let d_ann = 0x1::i128::pack(170141183460469231731687303715884105727u128);
+        let e_ann = 0x1::i128::pack(170141183460469231731687303715884105728u128);
+        let a = 0x1::i128::pack(0u128);
+        let b = 0x1::i128::pack(1u128);
+        let c = 0x1::i128::pack(340282366920938463463374607431768211455u128);
+        let d = 0x1::i128::pack(170141183460469231731687303715884105727u128);
+        let e = 0x1::i128::pack(170141183460469231731687303715884105728u128);
+        let (x,y,z) = (0x1::i128::pack(340282366920938463463374607431768211455u128), 0x1::i128::pack(340282366920938463463374607431768211454u128), 0x1::i128::pack(340282366920938463463374607431768211453u128));
+        0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::add(0x1::i128::pack(0u128), 0x1::i128::pack(1u128)), 0x1::i128::pack(1u128)), 0x1::i128::pack(340282366920938463463374607431768211455u128)), 0x1::i128::pack(340282366920938463463374607431768211455u128)), 0x1::i128::pack(170141183460469231731687303715884105727u128)), 0x1::i128::pack(170141183460469231731687303715884105727u128)), 0x1::i128::pack(170141183460469231731687303715884105728u128)), 0x1::i128::pack(170141183460469231731687303715884105728u128)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+    }
+    public fun test_i64(): 0x1::i64::I64 {
+        let a_ann = 0x1::i64::pack(0);
+        let b_ann = 0x1::i64::pack(1);
+        let c_ann = 0x1::i64::pack(18446744073709551615);
+        let d_ann = 0x1::i64::pack(9223372036854775807);
+        let e_ann = 0x1::i64::pack(9223372036854775808);
+        let a = 0x1::i64::pack(0);
+        let b = 0x1::i64::pack(1);
+        let c = 0x1::i64::pack(18446744073709551615);
+        let d = 0x1::i64::pack(9223372036854775807);
+        let e = 0x1::i64::pack(9223372036854775808);
+        let (x,y,z) = (0x1::i64::pack(18446744073709551615), 0x1::i64::pack(18446744073709551614), 0x1::i64::pack(18446744073709551613));
+        0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::add(0x1::i64::pack(0), 0x1::i64::pack(1)), 0x1::i64::pack(1)), 0x1::i64::pack(18446744073709551615)), 0x1::i64::pack(18446744073709551615)), 0x1::i64::pack(9223372036854775807)), 0x1::i64::pack(9223372036854775807)), 0x1::i64::pack(9223372036854775808)), 0x1::i64::pack(9223372036854775808)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+    }
+}
+
+============ bytecode before first stackless bytecode pipeline ================
+
+[variant baseline]
+public fun constants::test_i128(): 0x1::i128::I128 {
+     var $t0: 0x1::i128::I128
+     var $t1: 0x1::i128::I128
+     var $t2: u128
+     var $t3: 0x1::i128::I128
+     var $t4: u128
+     var $t5: 0x1::i128::I128
+     var $t6: u128
+     var $t7: 0x1::i128::I128
+     var $t8: u128
+     var $t9: 0x1::i128::I128
+     var $t10: u128
+     var $t11: 0x1::i128::I128
+     var $t12: u128
+     var $t13: 0x1::i128::I128
+     var $t14: u128
+     var $t15: 0x1::i128::I128
+     var $t16: u128
+     var $t17: 0x1::i128::I128
+     var $t18: u128
+     var $t19: 0x1::i128::I128
+     var $t20: u128
+     var $t21: 0x1::i128::I128
+     var $t22: 0x1::i128::I128
+     var $t23: 0x1::i128::I128
+     var $t24: 0x1::i128::I128
+     var $t25: u128
+     var $t26: 0x1::i128::I128
+     var $t27: u128
+     var $t28: 0x1::i128::I128
+     var $t29: u128
+     var $t30: 0x1::i128::I128
+     var $t31: 0x1::i128::I128
+     var $t32: 0x1::i128::I128
+     var $t33: 0x1::i128::I128
+     var $t34: 0x1::i128::I128
+     var $t35: 0x1::i128::I128
+     var $t36: 0x1::i128::I128
+     var $t37: 0x1::i128::I128
+     var $t38: 0x1::i128::I128
+     var $t39: 0x1::i128::I128
+     var $t40: 0x1::i128::I128
+     var $t41: 0x1::i128::I128
+     var $t42: 0x1::i128::I128
+     var $t43: 0x1::i128::I128
+     var $t44: 0x1::i128::I128
+     var $t45: 0x1::i128::I128
+     var $t46: 0x1::i128::I128
+     var $t47: 0x1::i128::I128
+     var $t48: 0x1::i128::I128
+     var $t49: 0x1::i128::I128
+     var $t50: 0x1::i128::I128
+     var $t51: u128
+     var $t52: 0x1::i128::I128
+     var $t53: u128
+     var $t54: 0x1::i128::I128
+     var $t55: u128
+     var $t56: 0x1::i128::I128
+     var $t57: u128
+     var $t58: 0x1::i128::I128
+     var $t59: u128
+     var $t60: 0x1::i128::I128
+     var $t61: u128
+     var $t62: 0x1::i128::I128
+     var $t63: u128
+     var $t64: 0x1::i128::I128
+     var $t65: u128
+     var $t66: 0x1::i128::I128
+     var $t67: u128
+  0: $t2 := 0
+  1: $t1 := i128::pack($t2)
+  2: $t4 := 1
+  3: $t3 := i128::pack($t4)
+  4: $t6 := 340282366920938463463374607431768211455
+  5: $t5 := i128::pack($t6)
+  6: $t8 := 170141183460469231731687303715884105727
+  7: $t7 := i128::pack($t8)
+  8: $t10 := 170141183460469231731687303715884105728
+  9: $t9 := i128::pack($t10)
+ 10: $t12 := 0
+ 11: $t11 := i128::pack($t12)
+ 12: $t14 := 1
+ 13: $t13 := i128::pack($t14)
+ 14: $t16 := 340282366920938463463374607431768211455
+ 15: $t15 := i128::pack($t16)
+ 16: $t18 := 170141183460469231731687303715884105727
+ 17: $t17 := i128::pack($t18)
+ 18: $t20 := 170141183460469231731687303715884105728
+ 19: $t19 := i128::pack($t20)
+ 20: $t25 := 340282366920938463463374607431768211455
+ 21: $t24 := i128::pack($t25)
+ 22: $t21 := infer($t24)
+ 23: $t27 := 340282366920938463463374607431768211454
+ 24: $t26 := i128::pack($t27)
+ 25: $t22 := infer($t26)
+ 26: $t29 := 340282366920938463463374607431768211453
+ 27: $t28 := i128::pack($t29)
+ 28: $t23 := infer($t28)
+ 29: $t51 := 0
+ 30: $t50 := i128::pack($t51)
+ 31: $t53 := 1
+ 32: $t52 := i128::pack($t53)
+ 33: $t49 := i128::add($t50, $t52)
+ 34: $t55 := 1
+ 35: $t54 := i128::pack($t55)
+ 36: $t48 := i128::add($t49, $t54)
+ 37: $t57 := 340282366920938463463374607431768211455
+ 38: $t56 := i128::pack($t57)
+ 39: $t47 := i128::add($t48, $t56)
+ 40: $t59 := 340282366920938463463374607431768211455
+ 41: $t58 := i128::pack($t59)
+ 42: $t46 := i128::add($t47, $t58)
+ 43: $t61 := 170141183460469231731687303715884105727
+ 44: $t60 := i128::pack($t61)
+ 45: $t45 := i128::add($t46, $t60)
+ 46: $t63 := 170141183460469231731687303715884105727
+ 47: $t62 := i128::pack($t63)
+ 48: $t44 := i128::add($t45, $t62)
+ 49: $t65 := 170141183460469231731687303715884105728
+ 50: $t64 := i128::pack($t65)
+ 51: $t43 := i128::add($t44, $t64)
+ 52: $t67 := 170141183460469231731687303715884105728
+ 53: $t66 := i128::pack($t67)
+ 54: $t42 := i128::add($t43, $t66)
+ 55: $t41 := i128::add($t42, $t1)
+ 56: $t40 := i128::add($t41, $t3)
+ 57: $t39 := i128::add($t40, $t5)
+ 58: $t38 := i128::add($t39, $t7)
+ 59: $t37 := i128::add($t38, $t9)
+ 60: $t36 := i128::add($t37, $t11)
+ 61: $t35 := i128::add($t36, $t13)
+ 62: $t34 := i128::add($t35, $t15)
+ 63: $t33 := i128::add($t34, $t17)
+ 64: $t32 := i128::add($t33, $t19)
+ 65: $t31 := i128::add($t32, $t21)
+ 66: $t30 := i128::add($t31, $t22)
+ 67: $t0 := i128::add($t30, $t23)
+ 68: return $t0
+}
+
+
+[variant baseline]
+public fun constants::test_i64(): 0x1::i64::I64 {
+     var $t0: 0x1::i64::I64
+     var $t1: 0x1::i64::I64
+     var $t2: u64
+     var $t3: 0x1::i64::I64
+     var $t4: u64
+     var $t5: 0x1::i64::I64
+     var $t6: u64
+     var $t7: 0x1::i64::I64
+     var $t8: u64
+     var $t9: 0x1::i64::I64
+     var $t10: u64
+     var $t11: 0x1::i64::I64
+     var $t12: u64
+     var $t13: 0x1::i64::I64
+     var $t14: u64
+     var $t15: 0x1::i64::I64
+     var $t16: u64
+     var $t17: 0x1::i64::I64
+     var $t18: u64
+     var $t19: 0x1::i64::I64
+     var $t20: u64
+     var $t21: 0x1::i64::I64
+     var $t22: 0x1::i64::I64
+     var $t23: 0x1::i64::I64
+     var $t24: 0x1::i64::I64
+     var $t25: u64
+     var $t26: 0x1::i64::I64
+     var $t27: u64
+     var $t28: 0x1::i64::I64
+     var $t29: u64
+     var $t30: 0x1::i64::I64
+     var $t31: 0x1::i64::I64
+     var $t32: 0x1::i64::I64
+     var $t33: 0x1::i64::I64
+     var $t34: 0x1::i64::I64
+     var $t35: 0x1::i64::I64
+     var $t36: 0x1::i64::I64
+     var $t37: 0x1::i64::I64
+     var $t38: 0x1::i64::I64
+     var $t39: 0x1::i64::I64
+     var $t40: 0x1::i64::I64
+     var $t41: 0x1::i64::I64
+     var $t42: 0x1::i64::I64
+     var $t43: 0x1::i64::I64
+     var $t44: 0x1::i64::I64
+     var $t45: 0x1::i64::I64
+     var $t46: 0x1::i64::I64
+     var $t47: 0x1::i64::I64
+     var $t48: 0x1::i64::I64
+     var $t49: 0x1::i64::I64
+     var $t50: 0x1::i64::I64
+     var $t51: u64
+     var $t52: 0x1::i64::I64
+     var $t53: u64
+     var $t54: 0x1::i64::I64
+     var $t55: u64
+     var $t56: 0x1::i64::I64
+     var $t57: u64
+     var $t58: 0x1::i64::I64
+     var $t59: u64
+     var $t60: 0x1::i64::I64
+     var $t61: u64
+     var $t62: 0x1::i64::I64
+     var $t63: u64
+     var $t64: 0x1::i64::I64
+     var $t65: u64
+     var $t66: 0x1::i64::I64
+     var $t67: u64
+  0: $t2 := 0
+  1: $t1 := i64::pack($t2)
+  2: $t4 := 1
+  3: $t3 := i64::pack($t4)
+  4: $t6 := 18446744073709551615
+  5: $t5 := i64::pack($t6)
+  6: $t8 := 9223372036854775807
+  7: $t7 := i64::pack($t8)
+  8: $t10 := 9223372036854775808
+  9: $t9 := i64::pack($t10)
+ 10: $t12 := 0
+ 11: $t11 := i64::pack($t12)
+ 12: $t14 := 1
+ 13: $t13 := i64::pack($t14)
+ 14: $t16 := 18446744073709551615
+ 15: $t15 := i64::pack($t16)
+ 16: $t18 := 9223372036854775807
+ 17: $t17 := i64::pack($t18)
+ 18: $t20 := 9223372036854775808
+ 19: $t19 := i64::pack($t20)
+ 20: $t25 := 18446744073709551615
+ 21: $t24 := i64::pack($t25)
+ 22: $t21 := infer($t24)
+ 23: $t27 := 18446744073709551614
+ 24: $t26 := i64::pack($t27)
+ 25: $t22 := infer($t26)
+ 26: $t29 := 18446744073709551613
+ 27: $t28 := i64::pack($t29)
+ 28: $t23 := infer($t28)
+ 29: $t51 := 0
+ 30: $t50 := i64::pack($t51)
+ 31: $t53 := 1
+ 32: $t52 := i64::pack($t53)
+ 33: $t49 := i64::add($t50, $t52)
+ 34: $t55 := 1
+ 35: $t54 := i64::pack($t55)
+ 36: $t48 := i64::add($t49, $t54)
+ 37: $t57 := 18446744073709551615
+ 38: $t56 := i64::pack($t57)
+ 39: $t47 := i64::add($t48, $t56)
+ 40: $t59 := 18446744073709551615
+ 41: $t58 := i64::pack($t59)
+ 42: $t46 := i64::add($t47, $t58)
+ 43: $t61 := 9223372036854775807
+ 44: $t60 := i64::pack($t61)
+ 45: $t45 := i64::add($t46, $t60)
+ 46: $t63 := 9223372036854775807
+ 47: $t62 := i64::pack($t63)
+ 48: $t44 := i64::add($t45, $t62)
+ 49: $t65 := 9223372036854775808
+ 50: $t64 := i64::pack($t65)
+ 51: $t43 := i64::add($t44, $t64)
+ 52: $t67 := 9223372036854775808
+ 53: $t66 := i64::pack($t67)
+ 54: $t42 := i64::add($t43, $t66)
+ 55: $t41 := i64::add($t42, $t1)
+ 56: $t40 := i64::add($t41, $t3)
+ 57: $t39 := i64::add($t40, $t5)
+ 58: $t38 := i64::add($t39, $t7)
+ 59: $t37 := i64::add($t38, $t9)
+ 60: $t36 := i64::add($t37, $t11)
+ 61: $t35 := i64::add($t36, $t13)
+ 62: $t34 := i64::add($t35, $t15)
+ 63: $t33 := i64::add($t34, $t17)
+ 64: $t32 := i64::add($t33, $t19)
+ 65: $t31 := i64::add($t32, $t21)
+ 66: $t30 := i64::add($t31, $t22)
+ 67: $t0 := i64::add($t30, $t23)
+ 68: return $t0
+}
+
+============ after AbortAnalysisProcessor: ================
+
+[variant baseline]
+public fun constants::test_i128(): 0x1::i128::I128 {
+     var $t0: 0x1::i128::I128
+     var $t1: 0x1::i128::I128
+     var $t2: u128
+     var $t3: 0x1::i128::I128
+     var $t4: u128
+     var $t5: 0x1::i128::I128
+     var $t6: u128
+     var $t7: 0x1::i128::I128
+     var $t8: u128
+     var $t9: 0x1::i128::I128
+     var $t10: u128
+     var $t11: 0x1::i128::I128
+     var $t12: u128
+     var $t13: 0x1::i128::I128
+     var $t14: u128
+     var $t15: 0x1::i128::I128
+     var $t16: u128
+     var $t17: 0x1::i128::I128
+     var $t18: u128
+     var $t19: 0x1::i128::I128
+     var $t20: u128
+     var $t21: 0x1::i128::I128
+     var $t22: 0x1::i128::I128
+     var $t23: 0x1::i128::I128
+     var $t24: 0x1::i128::I128
+     var $t25: u128
+     var $t26: 0x1::i128::I128
+     var $t27: u128
+     var $t28: 0x1::i128::I128
+     var $t29: u128
+     var $t30: 0x1::i128::I128
+     var $t31: 0x1::i128::I128
+     var $t32: 0x1::i128::I128
+     var $t33: 0x1::i128::I128
+     var $t34: 0x1::i128::I128
+     var $t35: 0x1::i128::I128
+     var $t36: 0x1::i128::I128
+     var $t37: 0x1::i128::I128
+     var $t38: 0x1::i128::I128
+     var $t39: 0x1::i128::I128
+     var $t40: 0x1::i128::I128
+     var $t41: 0x1::i128::I128
+     var $t42: 0x1::i128::I128
+     var $t43: 0x1::i128::I128
+     var $t44: 0x1::i128::I128
+     var $t45: 0x1::i128::I128
+     var $t46: 0x1::i128::I128
+     var $t47: 0x1::i128::I128
+     var $t48: 0x1::i128::I128
+     var $t49: 0x1::i128::I128
+     var $t50: 0x1::i128::I128
+     var $t51: u128
+     var $t52: 0x1::i128::I128
+     var $t53: u128
+     var $t54: 0x1::i128::I128
+     var $t55: u128
+     var $t56: 0x1::i128::I128
+     var $t57: u128
+     var $t58: 0x1::i128::I128
+     var $t59: u128
+     var $t60: 0x1::i128::I128
+     var $t61: u128
+     var $t62: 0x1::i128::I128
+     var $t63: u128
+     var $t64: 0x1::i128::I128
+     var $t65: u128
+     var $t66: 0x1::i128::I128
+     var $t67: u128
+     # abort state: {returns,aborts}
+     # live vars:
+     # refs: []
+     #
+  0: $t2 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t2
+     # refs: []
+     #
+  1: $t1 := i128::pack($t2)
+     # abort state: {returns,aborts}
+     # live vars: $t1
+     # refs: []
+     #
+  2: $t4 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t4
+     # refs: []
+     #
+  3: $t3 := i128::pack($t4)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3
+     # refs: []
+     #
+  4: $t6 := 340282366920938463463374607431768211455
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t6
+     # refs: []
+     #
+  5: $t5 := i128::pack($t6)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5
+     # refs: []
+     #
+  6: $t8 := 170141183460469231731687303715884105727
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t8
+     # refs: []
+     #
+  7: $t7 := i128::pack($t8)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7
+     # refs: []
+     #
+  8: $t10 := 170141183460469231731687303715884105728
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t10
+     # refs: []
+     #
+  9: $t9 := i128::pack($t10)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9
+     # refs: []
+     #
+ 10: $t12 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t12
+     # refs: []
+     #
+ 11: $t11 := i128::pack($t12)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11
+     # refs: []
+     #
+ 12: $t14 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t14
+     # refs: []
+     #
+ 13: $t13 := i128::pack($t14)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13
+     # refs: []
+     #
+ 14: $t16 := 340282366920938463463374607431768211455
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t16
+     # refs: []
+     #
+ 15: $t15 := i128::pack($t16)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+     # refs: []
+     #
+ 16: $t18 := 170141183460469231731687303715884105727
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t18
+     # refs: []
+     #
+ 17: $t17 := i128::pack($t18)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+     # refs: []
+     #
+ 18: $t20 := 170141183460469231731687303715884105728
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t20
+     # refs: []
+     #
+ 19: $t19 := i128::pack($t20)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+     # refs: []
+     #
+ 20: $t25 := 340282366920938463463374607431768211455
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t25
+     # refs: []
+     #
+ 21: $t24 := i128::pack($t25)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+     # refs: []
+     #
+ 22: $t21 := infer($t24)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21
+     # refs: []
+     #
+ 23: $t27 := 340282366920938463463374607431768211454
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t27
+     # refs: []
+     #
+ 24: $t26 := i128::pack($t27)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t26
+     # refs: []
+     #
+ 25: $t22 := infer($t26)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22
+     # refs: []
+     #
+ 26: $t29 := 340282366920938463463374607431768211453
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t29
+     # refs: []
+     #
+ 27: $t28 := i128::pack($t29)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t28
+     # refs: []
+     #
+ 28: $t23 := infer($t28)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23
+     # refs: []
+     #
+ 29: $t51 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t51
+     # refs: []
+     #
+ 30: $t50 := i128::pack($t51)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50
+     # refs: []
+     #
+ 31: $t53 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50, $t53
+     # refs: []
+     #
+ 32: $t52 := i128::pack($t53)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50, $t52
+     # refs: []
+     #
+ 33: $t49 := i128::add($t50, $t52)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49
+     # refs: []
+     #
+ 34: $t55 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49, $t55
+     # refs: []
+     #
+ 35: $t54 := i128::pack($t55)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49, $t54
+     # refs: []
+     #
+ 36: $t48 := i128::add($t49, $t54)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48
+     # refs: []
+     #
+ 37: $t57 := 340282366920938463463374607431768211455
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48, $t57
+     # refs: []
+     #
+ 38: $t56 := i128::pack($t57)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48, $t56
+     # refs: []
+     #
+ 39: $t47 := i128::add($t48, $t56)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47
+     # refs: []
+     #
+ 40: $t59 := 340282366920938463463374607431768211455
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47, $t59
+     # refs: []
+     #
+ 41: $t58 := i128::pack($t59)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47, $t58
+     # refs: []
+     #
+ 42: $t46 := i128::add($t47, $t58)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46
+     # refs: []
+     #
+ 43: $t61 := 170141183460469231731687303715884105727
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46, $t61
+     # refs: []
+     #
+ 44: $t60 := i128::pack($t61)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46, $t60
+     # refs: []
+     #
+ 45: $t45 := i128::add($t46, $t60)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45
+     # refs: []
+     #
+ 46: $t63 := 170141183460469231731687303715884105727
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45, $t63
+     # refs: []
+     #
+ 47: $t62 := i128::pack($t63)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45, $t62
+     # refs: []
+     #
+ 48: $t44 := i128::add($t45, $t62)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44
+     # refs: []
+     #
+ 49: $t65 := 170141183460469231731687303715884105728
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44, $t65
+     # refs: []
+     #
+ 50: $t64 := i128::pack($t65)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44, $t64
+     # refs: []
+     #
+ 51: $t43 := i128::add($t44, $t64)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43
+     # refs: []
+     #
+ 52: $t67 := 170141183460469231731687303715884105728
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43, $t67
+     # refs: []
+     #
+ 53: $t66 := i128::pack($t67)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43, $t66
+     # refs: []
+     #
+ 54: $t42 := i128::add($t43, $t66)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t42
+     # refs: []
+     #
+ 55: $t41 := i128::add($t42, $t1)
+     # abort state: {returns,aborts}
+     # live vars: $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t41
+     # refs: []
+     #
+ 56: $t40 := i128::add($t41, $t3)
+     # abort state: {returns,aborts}
+     # live vars: $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t40
+     # refs: []
+     #
+ 57: $t39 := i128::add($t40, $t5)
+     # abort state: {returns,aborts}
+     # live vars: $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t39
+     # refs: []
+     #
+ 58: $t38 := i128::add($t39, $t7)
+     # abort state: {returns,aborts}
+     # live vars: $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t38
+     # refs: []
+     #
+ 59: $t37 := i128::add($t38, $t9)
+     # abort state: {returns,aborts}
+     # live vars: $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t37
+     # refs: []
+     #
+ 60: $t36 := i128::add($t37, $t11)
+     # abort state: {returns,aborts}
+     # live vars: $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t36
+     # refs: []
+     #
+ 61: $t35 := i128::add($t36, $t13)
+     # abort state: {returns,aborts}
+     # live vars: $t15, $t17, $t19, $t21, $t22, $t23, $t35
+     # refs: []
+     #
+ 62: $t34 := i128::add($t35, $t15)
+     # abort state: {returns,aborts}
+     # live vars: $t17, $t19, $t21, $t22, $t23, $t34
+     # refs: []
+     #
+ 63: $t33 := i128::add($t34, $t17)
+     # abort state: {returns,aborts}
+     # live vars: $t19, $t21, $t22, $t23, $t33
+     # refs: []
+     #
+ 64: $t32 := i128::add($t33, $t19)
+     # abort state: {returns,aborts}
+     # live vars: $t21, $t22, $t23, $t32
+     # refs: []
+     #
+ 65: $t31 := i128::add($t32, $t21)
+     # abort state: {returns,aborts}
+     # live vars: $t22, $t23, $t31
+     # refs: []
+     #
+ 66: $t30 := i128::add($t31, $t22)
+     # abort state: {returns,aborts}
+     # live vars: $t23, $t30
+     # refs: []
+     #
+ 67: $t0 := i128::add($t30, $t23)
+     # abort state: {returns}
+     # live vars: $t0
+     # refs: []
+     #
+ 68: return $t0
+}
+
+
+[variant baseline]
+public fun constants::test_i64(): 0x1::i64::I64 {
+     var $t0: 0x1::i64::I64
+     var $t1: 0x1::i64::I64
+     var $t2: u64
+     var $t3: 0x1::i64::I64
+     var $t4: u64
+     var $t5: 0x1::i64::I64
+     var $t6: u64
+     var $t7: 0x1::i64::I64
+     var $t8: u64
+     var $t9: 0x1::i64::I64
+     var $t10: u64
+     var $t11: 0x1::i64::I64
+     var $t12: u64
+     var $t13: 0x1::i64::I64
+     var $t14: u64
+     var $t15: 0x1::i64::I64
+     var $t16: u64
+     var $t17: 0x1::i64::I64
+     var $t18: u64
+     var $t19: 0x1::i64::I64
+     var $t20: u64
+     var $t21: 0x1::i64::I64
+     var $t22: 0x1::i64::I64
+     var $t23: 0x1::i64::I64
+     var $t24: 0x1::i64::I64
+     var $t25: u64
+     var $t26: 0x1::i64::I64
+     var $t27: u64
+     var $t28: 0x1::i64::I64
+     var $t29: u64
+     var $t30: 0x1::i64::I64
+     var $t31: 0x1::i64::I64
+     var $t32: 0x1::i64::I64
+     var $t33: 0x1::i64::I64
+     var $t34: 0x1::i64::I64
+     var $t35: 0x1::i64::I64
+     var $t36: 0x1::i64::I64
+     var $t37: 0x1::i64::I64
+     var $t38: 0x1::i64::I64
+     var $t39: 0x1::i64::I64
+     var $t40: 0x1::i64::I64
+     var $t41: 0x1::i64::I64
+     var $t42: 0x1::i64::I64
+     var $t43: 0x1::i64::I64
+     var $t44: 0x1::i64::I64
+     var $t45: 0x1::i64::I64
+     var $t46: 0x1::i64::I64
+     var $t47: 0x1::i64::I64
+     var $t48: 0x1::i64::I64
+     var $t49: 0x1::i64::I64
+     var $t50: 0x1::i64::I64
+     var $t51: u64
+     var $t52: 0x1::i64::I64
+     var $t53: u64
+     var $t54: 0x1::i64::I64
+     var $t55: u64
+     var $t56: 0x1::i64::I64
+     var $t57: u64
+     var $t58: 0x1::i64::I64
+     var $t59: u64
+     var $t60: 0x1::i64::I64
+     var $t61: u64
+     var $t62: 0x1::i64::I64
+     var $t63: u64
+     var $t64: 0x1::i64::I64
+     var $t65: u64
+     var $t66: 0x1::i64::I64
+     var $t67: u64
+     # abort state: {returns,aborts}
+     # live vars:
+     # refs: []
+     #
+  0: $t2 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t2
+     # refs: []
+     #
+  1: $t1 := i64::pack($t2)
+     # abort state: {returns,aborts}
+     # live vars: $t1
+     # refs: []
+     #
+  2: $t4 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t4
+     # refs: []
+     #
+  3: $t3 := i64::pack($t4)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3
+     # refs: []
+     #
+  4: $t6 := 18446744073709551615
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t6
+     # refs: []
+     #
+  5: $t5 := i64::pack($t6)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5
+     # refs: []
+     #
+  6: $t8 := 9223372036854775807
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t8
+     # refs: []
+     #
+  7: $t7 := i64::pack($t8)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7
+     # refs: []
+     #
+  8: $t10 := 9223372036854775808
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t10
+     # refs: []
+     #
+  9: $t9 := i64::pack($t10)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9
+     # refs: []
+     #
+ 10: $t12 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t12
+     # refs: []
+     #
+ 11: $t11 := i64::pack($t12)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11
+     # refs: []
+     #
+ 12: $t14 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t14
+     # refs: []
+     #
+ 13: $t13 := i64::pack($t14)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13
+     # refs: []
+     #
+ 14: $t16 := 18446744073709551615
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t16
+     # refs: []
+     #
+ 15: $t15 := i64::pack($t16)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+     # refs: []
+     #
+ 16: $t18 := 9223372036854775807
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t18
+     # refs: []
+     #
+ 17: $t17 := i64::pack($t18)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+     # refs: []
+     #
+ 18: $t20 := 9223372036854775808
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t20
+     # refs: []
+     #
+ 19: $t19 := i64::pack($t20)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+     # refs: []
+     #
+ 20: $t25 := 18446744073709551615
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t25
+     # refs: []
+     #
+ 21: $t24 := i64::pack($t25)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+     # refs: []
+     #
+ 22: $t21 := infer($t24)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21
+     # refs: []
+     #
+ 23: $t27 := 18446744073709551614
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t27
+     # refs: []
+     #
+ 24: $t26 := i64::pack($t27)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t26
+     # refs: []
+     #
+ 25: $t22 := infer($t26)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22
+     # refs: []
+     #
+ 26: $t29 := 18446744073709551613
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t29
+     # refs: []
+     #
+ 27: $t28 := i64::pack($t29)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t28
+     # refs: []
+     #
+ 28: $t23 := infer($t28)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23
+     # refs: []
+     #
+ 29: $t51 := 0
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t51
+     # refs: []
+     #
+ 30: $t50 := i64::pack($t51)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50
+     # refs: []
+     #
+ 31: $t53 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50, $t53
+     # refs: []
+     #
+ 32: $t52 := i64::pack($t53)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t50, $t52
+     # refs: []
+     #
+ 33: $t49 := i64::add($t50, $t52)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49
+     # refs: []
+     #
+ 34: $t55 := 1
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49, $t55
+     # refs: []
+     #
+ 35: $t54 := i64::pack($t55)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t49, $t54
+     # refs: []
+     #
+ 36: $t48 := i64::add($t49, $t54)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48
+     # refs: []
+     #
+ 37: $t57 := 18446744073709551615
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48, $t57
+     # refs: []
+     #
+ 38: $t56 := i64::pack($t57)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t48, $t56
+     # refs: []
+     #
+ 39: $t47 := i64::add($t48, $t56)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47
+     # refs: []
+     #
+ 40: $t59 := 18446744073709551615
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47, $t59
+     # refs: []
+     #
+ 41: $t58 := i64::pack($t59)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t47, $t58
+     # refs: []
+     #
+ 42: $t46 := i64::add($t47, $t58)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46
+     # refs: []
+     #
+ 43: $t61 := 9223372036854775807
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46, $t61
+     # refs: []
+     #
+ 44: $t60 := i64::pack($t61)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t46, $t60
+     # refs: []
+     #
+ 45: $t45 := i64::add($t46, $t60)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45
+     # refs: []
+     #
+ 46: $t63 := 9223372036854775807
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45, $t63
+     # refs: []
+     #
+ 47: $t62 := i64::pack($t63)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t45, $t62
+     # refs: []
+     #
+ 48: $t44 := i64::add($t45, $t62)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44
+     # refs: []
+     #
+ 49: $t65 := 9223372036854775808
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44, $t65
+     # refs: []
+     #
+ 50: $t64 := i64::pack($t65)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t44, $t64
+     # refs: []
+     #
+ 51: $t43 := i64::add($t44, $t64)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43
+     # refs: []
+     #
+ 52: $t67 := 9223372036854775808
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43, $t67
+     # refs: []
+     #
+ 53: $t66 := i64::pack($t67)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t43, $t66
+     # refs: []
+     #
+ 54: $t42 := i64::add($t43, $t66)
+     # abort state: {returns,aborts}
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t42
+     # refs: []
+     #
+ 55: $t41 := i64::add($t42, $t1)
+     # abort state: {returns,aborts}
+     # live vars: $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t41
+     # refs: []
+     #
+ 56: $t40 := i64::add($t41, $t3)
+     # abort state: {returns,aborts}
+     # live vars: $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t40
+     # refs: []
+     #
+ 57: $t39 := i64::add($t40, $t5)
+     # abort state: {returns,aborts}
+     # live vars: $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t39
+     # refs: []
+     #
+ 58: $t38 := i64::add($t39, $t7)
+     # abort state: {returns,aborts}
+     # live vars: $t9, $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t38
+     # refs: []
+     #
+ 59: $t37 := i64::add($t38, $t9)
+     # abort state: {returns,aborts}
+     # live vars: $t11, $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t37
+     # refs: []
+     #
+ 60: $t36 := i64::add($t37, $t11)
+     # abort state: {returns,aborts}
+     # live vars: $t13, $t15, $t17, $t19, $t21, $t22, $t23, $t36
+     # refs: []
+     #
+ 61: $t35 := i64::add($t36, $t13)
+     # abort state: {returns,aborts}
+     # live vars: $t15, $t17, $t19, $t21, $t22, $t23, $t35
+     # refs: []
+     #
+ 62: $t34 := i64::add($t35, $t15)
+     # abort state: {returns,aborts}
+     # live vars: $t17, $t19, $t21, $t22, $t23, $t34
+     # refs: []
+     #
+ 63: $t33 := i64::add($t34, $t17)
+     # abort state: {returns,aborts}
+     # live vars: $t19, $t21, $t22, $t23, $t33
+     # refs: []
+     #
+ 64: $t32 := i64::add($t33, $t19)
+     # abort state: {returns,aborts}
+     # live vars: $t21, $t22, $t23, $t32
+     # refs: []
+     #
+ 65: $t31 := i64::add($t32, $t21)
+     # abort state: {returns,aborts}
+     # live vars: $t22, $t23, $t31
+     # refs: []
+     #
+ 66: $t30 := i64::add($t31, $t22)
+     # abort state: {returns,aborts}
+     # live vars: $t23, $t30
+     # refs: []
+     #
+ 67: $t0 := i64::add($t30, $t23)
+     # abort state: {returns}
+     # live vars: $t0
+     # refs: []
+     #
+ 68: return $t0
+}
+
+// -- Model dump before second bytecode pipeline
+module 0x42::constants {
+    public fun test_i128(): 0x1::i128::I128 {
+        {
+          let a_ann: 0x1::i128::I128 = i128::pack(0);
+          {
+            let b_ann: 0x1::i128::I128 = i128::pack(1);
+            {
+              let c_ann: 0x1::i128::I128 = i128::pack(340282366920938463463374607431768211455);
+              {
+                let d_ann: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105727);
+                {
+                  let e_ann: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105728);
+                  {
+                    let a: 0x1::i128::I128 = i128::pack(0);
+                    {
+                      let b: 0x1::i128::I128 = i128::pack(1);
+                      {
+                        let c: 0x1::i128::I128 = i128::pack(340282366920938463463374607431768211455);
+                        {
+                          let d: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105727);
+                          {
+                            let e: 0x1::i128::I128 = i128::pack(170141183460469231731687303715884105728);
+                            {
+                              let (x: 0x1::i128::I128, y: 0x1::i128::I128, z: 0x1::i128::I128): (i128, i128, i128) = Tuple(i128::pack(340282366920938463463374607431768211455), i128::pack(340282366920938463463374607431768211454), i128::pack(340282366920938463463374607431768211453));
+                              i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::add(i128::pack(0), i128::pack(1)), i128::pack(1)), i128::pack(340282366920938463463374607431768211455)), i128::pack(340282366920938463463374607431768211455)), i128::pack(170141183460469231731687303715884105727)), i128::pack(170141183460469231731687303715884105727)), i128::pack(170141183460469231731687303715884105728)), i128::pack(170141183460469231731687303715884105728)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+    }
+    public fun test_i64(): 0x1::i64::I64 {
+        {
+          let a_ann: 0x1::i64::I64 = i64::pack(0);
+          {
+            let b_ann: 0x1::i64::I64 = i64::pack(1);
+            {
+              let c_ann: 0x1::i64::I64 = i64::pack(18446744073709551615);
+              {
+                let d_ann: 0x1::i64::I64 = i64::pack(9223372036854775807);
+                {
+                  let e_ann: 0x1::i64::I64 = i64::pack(9223372036854775808);
+                  {
+                    let a: 0x1::i64::I64 = i64::pack(0);
+                    {
+                      let b: 0x1::i64::I64 = i64::pack(1);
+                      {
+                        let c: 0x1::i64::I64 = i64::pack(18446744073709551615);
+                        {
+                          let d: 0x1::i64::I64 = i64::pack(9223372036854775807);
+                          {
+                            let e: 0x1::i64::I64 = i64::pack(9223372036854775808);
+                            {
+                              let (x: 0x1::i64::I64, y: 0x1::i64::I64, z: 0x1::i64::I64): (i64, i64, i64) = Tuple(i64::pack(18446744073709551615), i64::pack(18446744073709551614), i64::pack(18446744073709551613));
+                              i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::add(i64::pack(0), i64::pack(1)), i64::pack(1)), i64::pack(18446744073709551615)), i64::pack(18446744073709551615)), i64::pack(9223372036854775807)), i64::pack(9223372036854775807)), i64::pack(9223372036854775808)), i64::pack(9223372036854775808)), a_ann), b_ann), c_ann), d_ann), e_ann), a), b), c), d), e), x), y), z)
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+    }
+} // end 0x42::constants
+
+============ bytecode before second stackless bytecode pipeline ================
+
+[variant baseline]
+public fun constants::test_i128(): 0x1::i128::I128 {
+     var $t0: 0x1::i128::I128
+     var $t1: 0x1::i128::I128
+     var $t2: u128
+     var $t3: 0x1::i128::I128
+     var $t4: u128
+     var $t5: 0x1::i128::I128
+     var $t6: u128
+     var $t7: 0x1::i128::I128
+     var $t8: u128
+     var $t9: 0x1::i128::I128
+     var $t10: u128
+     var $t11: 0x1::i128::I128
+     var $t12: u128
+     var $t13: 0x1::i128::I128
+     var $t14: u128
+     var $t15: 0x1::i128::I128
+     var $t16: u128
+     var $t17: 0x1::i128::I128
+     var $t18: u128
+     var $t19: 0x1::i128::I128
+     var $t20: u128
+     var $t21: 0x1::i128::I128
+     var $t22: 0x1::i128::I128
+     var $t23: 0x1::i128::I128
+     var $t24: 0x1::i128::I128
+     var $t25: u128
+     var $t26: 0x1::i128::I128
+     var $t27: u128
+     var $t28: 0x1::i128::I128
+     var $t29: u128
+     var $t30: 0x1::i128::I128
+     var $t31: 0x1::i128::I128
+     var $t32: 0x1::i128::I128
+     var $t33: 0x1::i128::I128
+     var $t34: 0x1::i128::I128
+     var $t35: 0x1::i128::I128
+     var $t36: 0x1::i128::I128
+     var $t37: 0x1::i128::I128
+     var $t38: 0x1::i128::I128
+     var $t39: 0x1::i128::I128
+     var $t40: 0x1::i128::I128
+     var $t41: 0x1::i128::I128
+     var $t42: 0x1::i128::I128
+     var $t43: 0x1::i128::I128
+     var $t44: 0x1::i128::I128
+     var $t45: 0x1::i128::I128
+     var $t46: 0x1::i128::I128
+     var $t47: 0x1::i128::I128
+     var $t48: 0x1::i128::I128
+     var $t49: 0x1::i128::I128
+     var $t50: 0x1::i128::I128
+     var $t51: u128
+     var $t52: 0x1::i128::I128
+     var $t53: u128
+     var $t54: 0x1::i128::I128
+     var $t55: u128
+     var $t56: 0x1::i128::I128
+     var $t57: u128
+     var $t58: 0x1::i128::I128
+     var $t59: u128
+     var $t60: 0x1::i128::I128
+     var $t61: u128
+     var $t62: 0x1::i128::I128
+     var $t63: u128
+     var $t64: 0x1::i128::I128
+     var $t65: u128
+     var $t66: 0x1::i128::I128
+     var $t67: u128
+  0: $t2 := 0
+  1: $t1 := i128::pack($t2)
+  2: $t4 := 1
+  3: $t3 := i128::pack($t4)
+  4: $t6 := 340282366920938463463374607431768211455
+  5: $t5 := i128::pack($t6)
+  6: $t8 := 170141183460469231731687303715884105727
+  7: $t7 := i128::pack($t8)
+  8: $t10 := 170141183460469231731687303715884105728
+  9: $t9 := i128::pack($t10)
+ 10: $t12 := 0
+ 11: $t11 := i128::pack($t12)
+ 12: $t14 := 1
+ 13: $t13 := i128::pack($t14)
+ 14: $t16 := 340282366920938463463374607431768211455
+ 15: $t15 := i128::pack($t16)
+ 16: $t18 := 170141183460469231731687303715884105727
+ 17: $t17 := i128::pack($t18)
+ 18: $t20 := 170141183460469231731687303715884105728
+ 19: $t19 := i128::pack($t20)
+ 20: $t25 := 340282366920938463463374607431768211455
+ 21: $t24 := i128::pack($t25)
+ 22: $t21 := infer($t24)
+ 23: $t27 := 340282366920938463463374607431768211454
+ 24: $t26 := i128::pack($t27)
+ 25: $t22 := infer($t26)
+ 26: $t29 := 340282366920938463463374607431768211453
+ 27: $t28 := i128::pack($t29)
+ 28: $t23 := infer($t28)
+ 29: $t51 := 0
+ 30: $t50 := i128::pack($t51)
+ 31: $t53 := 1
+ 32: $t52 := i128::pack($t53)
+ 33: $t49 := i128::add($t50, $t52)
+ 34: $t55 := 1
+ 35: $t54 := i128::pack($t55)
+ 36: $t48 := i128::add($t49, $t54)
+ 37: $t57 := 340282366920938463463374607431768211455
+ 38: $t56 := i128::pack($t57)
+ 39: $t47 := i128::add($t48, $t56)
+ 40: $t59 := 340282366920938463463374607431768211455
+ 41: $t58 := i128::pack($t59)
+ 42: $t46 := i128::add($t47, $t58)
+ 43: $t61 := 170141183460469231731687303715884105727
+ 44: $t60 := i128::pack($t61)
+ 45: $t45 := i128::add($t46, $t60)
+ 46: $t63 := 170141183460469231731687303715884105727
+ 47: $t62 := i128::pack($t63)
+ 48: $t44 := i128::add($t45, $t62)
+ 49: $t65 := 170141183460469231731687303715884105728
+ 50: $t64 := i128::pack($t65)
+ 51: $t43 := i128::add($t44, $t64)
+ 52: $t67 := 170141183460469231731687303715884105728
+ 53: $t66 := i128::pack($t67)
+ 54: $t42 := i128::add($t43, $t66)
+ 55: $t41 := i128::add($t42, $t1)
+ 56: $t40 := i128::add($t41, $t3)
+ 57: $t39 := i128::add($t40, $t5)
+ 58: $t38 := i128::add($t39, $t7)
+ 59: $t37 := i128::add($t38, $t9)
+ 60: $t36 := i128::add($t37, $t11)
+ 61: $t35 := i128::add($t36, $t13)
+ 62: $t34 := i128::add($t35, $t15)
+ 63: $t33 := i128::add($t34, $t17)
+ 64: $t32 := i128::add($t33, $t19)
+ 65: $t31 := i128::add($t32, $t21)
+ 66: $t30 := i128::add($t31, $t22)
+ 67: $t0 := i128::add($t30, $t23)
+ 68: return $t0
+}
+
+
+[variant baseline]
+public fun constants::test_i64(): 0x1::i64::I64 {
+     var $t0: 0x1::i64::I64
+     var $t1: 0x1::i64::I64
+     var $t2: u64
+     var $t3: 0x1::i64::I64
+     var $t4: u64
+     var $t5: 0x1::i64::I64
+     var $t6: u64
+     var $t7: 0x1::i64::I64
+     var $t8: u64
+     var $t9: 0x1::i64::I64
+     var $t10: u64
+     var $t11: 0x1::i64::I64
+     var $t12: u64
+     var $t13: 0x1::i64::I64
+     var $t14: u64
+     var $t15: 0x1::i64::I64
+     var $t16: u64
+     var $t17: 0x1::i64::I64
+     var $t18: u64
+     var $t19: 0x1::i64::I64
+     var $t20: u64
+     var $t21: 0x1::i64::I64
+     var $t22: 0x1::i64::I64
+     var $t23: 0x1::i64::I64
+     var $t24: 0x1::i64::I64
+     var $t25: u64
+     var $t26: 0x1::i64::I64
+     var $t27: u64
+     var $t28: 0x1::i64::I64
+     var $t29: u64
+     var $t30: 0x1::i64::I64
+     var $t31: 0x1::i64::I64
+     var $t32: 0x1::i64::I64
+     var $t33: 0x1::i64::I64
+     var $t34: 0x1::i64::I64
+     var $t35: 0x1::i64::I64
+     var $t36: 0x1::i64::I64
+     var $t37: 0x1::i64::I64
+     var $t38: 0x1::i64::I64
+     var $t39: 0x1::i64::I64
+     var $t40: 0x1::i64::I64
+     var $t41: 0x1::i64::I64
+     var $t42: 0x1::i64::I64
+     var $t43: 0x1::i64::I64
+     var $t44: 0x1::i64::I64
+     var $t45: 0x1::i64::I64
+     var $t46: 0x1::i64::I64
+     var $t47: 0x1::i64::I64
+     var $t48: 0x1::i64::I64
+     var $t49: 0x1::i64::I64
+     var $t50: 0x1::i64::I64
+     var $t51: u64
+     var $t52: 0x1::i64::I64
+     var $t53: u64
+     var $t54: 0x1::i64::I64
+     var $t55: u64
+     var $t56: 0x1::i64::I64
+     var $t57: u64
+     var $t58: 0x1::i64::I64
+     var $t59: u64
+     var $t60: 0x1::i64::I64
+     var $t61: u64
+     var $t62: 0x1::i64::I64
+     var $t63: u64
+     var $t64: 0x1::i64::I64
+     var $t65: u64
+     var $t66: 0x1::i64::I64
+     var $t67: u64
+  0: $t2 := 0
+  1: $t1 := i64::pack($t2)
+  2: $t4 := 1
+  3: $t3 := i64::pack($t4)
+  4: $t6 := 18446744073709551615
+  5: $t5 := i64::pack($t6)
+  6: $t8 := 9223372036854775807
+  7: $t7 := i64::pack($t8)
+  8: $t10 := 9223372036854775808
+  9: $t9 := i64::pack($t10)
+ 10: $t12 := 0
+ 11: $t11 := i64::pack($t12)
+ 12: $t14 := 1
+ 13: $t13 := i64::pack($t14)
+ 14: $t16 := 18446744073709551615
+ 15: $t15 := i64::pack($t16)
+ 16: $t18 := 9223372036854775807
+ 17: $t17 := i64::pack($t18)
+ 18: $t20 := 9223372036854775808
+ 19: $t19 := i64::pack($t20)
+ 20: $t25 := 18446744073709551615
+ 21: $t24 := i64::pack($t25)
+ 22: $t21 := infer($t24)
+ 23: $t27 := 18446744073709551614
+ 24: $t26 := i64::pack($t27)
+ 25: $t22 := infer($t26)
+ 26: $t29 := 18446744073709551613
+ 27: $t28 := i64::pack($t29)
+ 28: $t23 := infer($t28)
+ 29: $t51 := 0
+ 30: $t50 := i64::pack($t51)
+ 31: $t53 := 1
+ 32: $t52 := i64::pack($t53)
+ 33: $t49 := i64::add($t50, $t52)
+ 34: $t55 := 1
+ 35: $t54 := i64::pack($t55)
+ 36: $t48 := i64::add($t49, $t54)
+ 37: $t57 := 18446744073709551615
+ 38: $t56 := i64::pack($t57)
+ 39: $t47 := i64::add($t48, $t56)
+ 40: $t59 := 18446744073709551615
+ 41: $t58 := i64::pack($t59)
+ 42: $t46 := i64::add($t47, $t58)
+ 43: $t61 := 9223372036854775807
+ 44: $t60 := i64::pack($t61)
+ 45: $t45 := i64::add($t46, $t60)
+ 46: $t63 := 9223372036854775807
+ 47: $t62 := i64::pack($t63)
+ 48: $t44 := i64::add($t45, $t62)
+ 49: $t65 := 9223372036854775808
+ 50: $t64 := i64::pack($t65)
+ 51: $t43 := i64::add($t44, $t64)
+ 52: $t67 := 9223372036854775808
+ 53: $t66 := i64::pack($t67)
+ 54: $t42 := i64::add($t43, $t66)
+ 55: $t41 := i64::add($t42, $t1)
+ 56: $t40 := i64::add($t41, $t3)
+ 57: $t39 := i64::add($t40, $t5)
+ 58: $t38 := i64::add($t39, $t7)
+ 59: $t37 := i64::add($t38, $t9)
+ 60: $t36 := i64::add($t37, $t11)
+ 61: $t35 := i64::add($t36, $t13)
+ 62: $t34 := i64::add($t35, $t15)
+ 63: $t33 := i64::add($t34, $t17)
+ 64: $t32 := i64::add($t33, $t19)
+ 65: $t31 := i64::add($t32, $t21)
+ 66: $t30 := i64::add($t31, $t22)
+ 67: $t0 := i64::add($t30, $t23)
+ 68: return $t0
+}
+
+============ after LiveVarAnalysisProcessor: ================
+
+[variant baseline]
+public fun constants::test_i128(): 0x1::i128::I128 {
+     var $t0: 0x1::i128::I128 [unused]
+     var $t1: 0x1::i128::I128
+     var $t2: u128
+     var $t3: 0x1::i128::I128
+     var $t4: u128 [unused]
+     var $t5: 0x1::i128::I128
+     var $t6: u128 [unused]
+     var $t7: 0x1::i128::I128
+     var $t8: u128 [unused]
+     var $t9: 0x1::i128::I128
+     var $t10: u128 [unused]
+     var $t11: 0x1::i128::I128
+     var $t12: u128 [unused]
+     var $t13: 0x1::i128::I128
+     var $t14: u128 [unused]
+     var $t15: 0x1::i128::I128
+     var $t16: u128 [unused]
+     var $t17: 0x1::i128::I128
+     var $t18: u128 [unused]
+     var $t19: 0x1::i128::I128
+     var $t20: u128 [unused]
+     var $t21: 0x1::i128::I128 [unused]
+     var $t22: 0x1::i128::I128 [unused]
+     var $t23: 0x1::i128::I128 [unused]
+     var $t24: 0x1::i128::I128
+     var $t25: u128 [unused]
+     var $t26: 0x1::i128::I128
+     var $t27: u128 [unused]
+     var $t28: 0x1::i128::I128
+     var $t29: u128 [unused]
+     var $t30: 0x1::i128::I128 [unused]
+     var $t31: 0x1::i128::I128 [unused]
+     var $t32: 0x1::i128::I128 [unused]
+     var $t33: 0x1::i128::I128 [unused]
+     var $t34: 0x1::i128::I128 [unused]
+     var $t35: 0x1::i128::I128 [unused]
+     var $t36: 0x1::i128::I128 [unused]
+     var $t37: 0x1::i128::I128 [unused]
+     var $t38: 0x1::i128::I128 [unused]
+     var $t39: 0x1::i128::I128 [unused]
+     var $t40: 0x1::i128::I128 [unused]
+     var $t41: 0x1::i128::I128 [unused]
+     var $t42: 0x1::i128::I128 [unused]
+     var $t43: 0x1::i128::I128 [unused]
+     var $t44: 0x1::i128::I128 [unused]
+     var $t45: 0x1::i128::I128 [unused]
+     var $t46: 0x1::i128::I128 [unused]
+     var $t47: 0x1::i128::I128 [unused]
+     var $t48: 0x1::i128::I128 [unused]
+     var $t49: 0x1::i128::I128 [unused]
+     var $t50: 0x1::i128::I128
+     var $t51: u128 [unused]
+     var $t52: 0x1::i128::I128
+     var $t53: u128 [unused]
+     var $t54: 0x1::i128::I128 [unused]
+     var $t55: u128 [unused]
+     var $t56: 0x1::i128::I128 [unused]
+     var $t57: u128 [unused]
+     var $t58: 0x1::i128::I128 [unused]
+     var $t59: u128 [unused]
+     var $t60: 0x1::i128::I128 [unused]
+     var $t61: u128 [unused]
+     var $t62: 0x1::i128::I128 [unused]
+     var $t63: u128 [unused]
+     var $t64: 0x1::i128::I128 [unused]
+     var $t65: u128 [unused]
+     var $t66: 0x1::i128::I128 [unused]
+     var $t67: u128 [unused]
+     # live vars:
+  0: $t2 := 0
+     # live vars: $t2
+  1: $t1 := i128::pack($t2)
+     # live vars: $t1
+  2: $t2 := 1
+     # live vars: $t1, $t2
+  3: $t3 := i128::pack($t2)
+     # live vars: $t1, $t3
+  4: $t2 := 340282366920938463463374607431768211455
+     # live vars: $t1, $t2, $t3
+  5: $t5 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5
+  6: $t2 := 170141183460469231731687303715884105727
+     # live vars: $t1, $t2, $t3, $t5
+  7: $t7 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7
+  8: $t2 := 170141183460469231731687303715884105728
+     # live vars: $t1, $t2, $t3, $t5, $t7
+  9: $t9 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9
+ 10: $t2 := 0
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9
+ 11: $t11 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11
+ 12: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11
+ 13: $t13 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13
+ 14: $t2 := 340282366920938463463374607431768211455
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13
+ 15: $t15 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+ 16: $t2 := 170141183460469231731687303715884105727
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+ 17: $t17 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+ 18: $t2 := 170141183460469231731687303715884105728
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+ 19: $t19 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+ 20: $t2 := 340282366920938463463374607431768211455
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+ 21: $t24 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+ 22: $t2 := 340282366920938463463374607431768211454
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+ 23: $t26 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26
+ 24: $t2 := 340282366920938463463374607431768211453
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26
+ 25: $t28 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 26: $t2 := 0
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 27: $t50 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 28: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 29: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 30: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 31: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 32: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 33: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 34: $t2 := 340282366920938463463374607431768211455
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 35: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 36: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 37: $t2 := 340282366920938463463374607431768211455
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 38: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 39: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 40: $t2 := 170141183460469231731687303715884105727
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 41: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 42: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 43: $t2 := 170141183460469231731687303715884105727
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 44: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 45: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 46: $t2 := 170141183460469231731687303715884105728
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 47: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 48: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 49: $t2 := 170141183460469231731687303715884105728
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 50: $t52 := i128::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 51: $t50 := i128::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 52: $t1 := i128::add($t50, $t1)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 53: $t1 := i128::add($t1, $t3)
+     # live vars: $t1, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 54: $t1 := i128::add($t1, $t5)
+     # live vars: $t1, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 55: $t1 := i128::add($t1, $t7)
+     # live vars: $t1, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 56: $t1 := i128::add($t1, $t9)
+     # live vars: $t1, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 57: $t1 := i128::add($t1, $t11)
+     # live vars: $t1, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 58: $t1 := i128::add($t1, $t13)
+     # live vars: $t1, $t15, $t17, $t19, $t24, $t26, $t28
+ 59: $t1 := i128::add($t1, $t15)
+     # live vars: $t1, $t17, $t19, $t24, $t26, $t28
+ 60: $t1 := i128::add($t1, $t17)
+     # live vars: $t1, $t19, $t24, $t26, $t28
+ 61: $t1 := i128::add($t1, $t19)
+     # live vars: $t1, $t24, $t26, $t28
+ 62: $t1 := i128::add($t1, $t24)
+     # live vars: $t1, $t26, $t28
+ 63: $t1 := i128::add($t1, $t26)
+     # live vars: $t1, $t28
+ 64: $t1 := i128::add($t1, $t28)
+     # live vars: $t1
+ 65: return $t1
+}
+
+
+[variant baseline]
+public fun constants::test_i64(): 0x1::i64::I64 {
+     var $t0: 0x1::i64::I64 [unused]
+     var $t1: 0x1::i64::I64
+     var $t2: u64
+     var $t3: 0x1::i64::I64
+     var $t4: u64 [unused]
+     var $t5: 0x1::i64::I64
+     var $t6: u64 [unused]
+     var $t7: 0x1::i64::I64
+     var $t8: u64 [unused]
+     var $t9: 0x1::i64::I64
+     var $t10: u64 [unused]
+     var $t11: 0x1::i64::I64
+     var $t12: u64 [unused]
+     var $t13: 0x1::i64::I64
+     var $t14: u64 [unused]
+     var $t15: 0x1::i64::I64
+     var $t16: u64 [unused]
+     var $t17: 0x1::i64::I64
+     var $t18: u64 [unused]
+     var $t19: 0x1::i64::I64
+     var $t20: u64 [unused]
+     var $t21: 0x1::i64::I64 [unused]
+     var $t22: 0x1::i64::I64 [unused]
+     var $t23: 0x1::i64::I64 [unused]
+     var $t24: 0x1::i64::I64
+     var $t25: u64 [unused]
+     var $t26: 0x1::i64::I64
+     var $t27: u64 [unused]
+     var $t28: 0x1::i64::I64
+     var $t29: u64 [unused]
+     var $t30: 0x1::i64::I64 [unused]
+     var $t31: 0x1::i64::I64 [unused]
+     var $t32: 0x1::i64::I64 [unused]
+     var $t33: 0x1::i64::I64 [unused]
+     var $t34: 0x1::i64::I64 [unused]
+     var $t35: 0x1::i64::I64 [unused]
+     var $t36: 0x1::i64::I64 [unused]
+     var $t37: 0x1::i64::I64 [unused]
+     var $t38: 0x1::i64::I64 [unused]
+     var $t39: 0x1::i64::I64 [unused]
+     var $t40: 0x1::i64::I64 [unused]
+     var $t41: 0x1::i64::I64 [unused]
+     var $t42: 0x1::i64::I64 [unused]
+     var $t43: 0x1::i64::I64 [unused]
+     var $t44: 0x1::i64::I64 [unused]
+     var $t45: 0x1::i64::I64 [unused]
+     var $t46: 0x1::i64::I64 [unused]
+     var $t47: 0x1::i64::I64 [unused]
+     var $t48: 0x1::i64::I64 [unused]
+     var $t49: 0x1::i64::I64 [unused]
+     var $t50: 0x1::i64::I64
+     var $t51: u64 [unused]
+     var $t52: 0x1::i64::I64
+     var $t53: u64 [unused]
+     var $t54: 0x1::i64::I64 [unused]
+     var $t55: u64 [unused]
+     var $t56: 0x1::i64::I64 [unused]
+     var $t57: u64 [unused]
+     var $t58: 0x1::i64::I64 [unused]
+     var $t59: u64 [unused]
+     var $t60: 0x1::i64::I64 [unused]
+     var $t61: u64 [unused]
+     var $t62: 0x1::i64::I64 [unused]
+     var $t63: u64 [unused]
+     var $t64: 0x1::i64::I64 [unused]
+     var $t65: u64 [unused]
+     var $t66: 0x1::i64::I64 [unused]
+     var $t67: u64 [unused]
+     # live vars:
+  0: $t2 := 0
+     # live vars: $t2
+  1: $t1 := i64::pack($t2)
+     # live vars: $t1
+  2: $t2 := 1
+     # live vars: $t1, $t2
+  3: $t3 := i64::pack($t2)
+     # live vars: $t1, $t3
+  4: $t2 := 18446744073709551615
+     # live vars: $t1, $t2, $t3
+  5: $t5 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5
+  6: $t2 := 9223372036854775807
+     # live vars: $t1, $t2, $t3, $t5
+  7: $t7 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7
+  8: $t2 := 9223372036854775808
+     # live vars: $t1, $t2, $t3, $t5, $t7
+  9: $t9 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9
+ 10: $t2 := 0
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9
+ 11: $t11 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11
+ 12: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11
+ 13: $t13 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13
+ 14: $t2 := 18446744073709551615
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13
+ 15: $t15 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+ 16: $t2 := 9223372036854775807
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15
+ 17: $t17 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+ 18: $t2 := 9223372036854775808
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17
+ 19: $t19 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+ 20: $t2 := 18446744073709551615
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19
+ 21: $t24 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+ 22: $t2 := 18446744073709551614
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24
+ 23: $t26 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26
+ 24: $t2 := 18446744073709551613
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26
+ 25: $t28 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 26: $t2 := 0
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 27: $t50 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 28: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 29: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 30: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 31: $t2 := 1
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 32: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 33: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 34: $t2 := 18446744073709551615
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 35: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 36: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 37: $t2 := 18446744073709551615
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 38: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 39: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 40: $t2 := 9223372036854775807
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 41: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 42: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 43: $t2 := 9223372036854775807
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 44: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 45: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 46: $t2 := 9223372036854775808
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 47: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 48: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 49: $t2 := 9223372036854775808
+     # live vars: $t1, $t2, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 50: $t52 := i64::pack($t2)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50, $t52
+ 51: $t50 := i64::add($t50, $t52)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28, $t50
+ 52: $t1 := i64::add($t50, $t1)
+     # live vars: $t1, $t3, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 53: $t1 := i64::add($t1, $t3)
+     # live vars: $t1, $t5, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 54: $t1 := i64::add($t1, $t5)
+     # live vars: $t1, $t7, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 55: $t1 := i64::add($t1, $t7)
+     # live vars: $t1, $t9, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 56: $t1 := i64::add($t1, $t9)
+     # live vars: $t1, $t11, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 57: $t1 := i64::add($t1, $t11)
+     # live vars: $t1, $t13, $t15, $t17, $t19, $t24, $t26, $t28
+ 58: $t1 := i64::add($t1, $t13)
+     # live vars: $t1, $t15, $t17, $t19, $t24, $t26, $t28
+ 59: $t1 := i64::add($t1, $t15)
+     # live vars: $t1, $t17, $t19, $t24, $t26, $t28
+ 60: $t1 := i64::add($t1, $t17)
+     # live vars: $t1, $t19, $t24, $t26, $t28
+ 61: $t1 := i64::add($t1, $t19)
+     # live vars: $t1, $t24, $t26, $t28
+ 62: $t1 := i64::add($t1, $t24)
+     # live vars: $t1, $t26, $t28
+ 63: $t1 := i64::add($t1, $t26)
+     # live vars: $t1, $t28
+ 64: $t1 := i64::add($t1, $t28)
+     # live vars: $t1
+ 65: return $t1
+}
+
+
+============ disassembled file-format ==================
+// Move bytecode v8
+module 42.constants {
+use 0000000000000000000000000000000000000000000000000000000000000001::i128;
+use 0000000000000000000000000000000000000000000000000000000000000001::i64;
+
+
+
+
+public test_i128(): I128 /* def_idx: 0 */ {
+L0:	a_ann: I128
+L1:	b_ann: I128
+L2:	c_ann: I128
+L3:	d_ann: I128
+L4:	e_ann: I128
+L5:	a: I128
+L6:	b: I128
+L7:	c: I128
+L8:	d: I128
+L9:	e: I128
+L10:	$t24: I128
+L11:	$t26: I128
+L12:	$t28: I128
+B0:
+	0: LdU128(0)
+	1: Call i128::pack(u128): I128
+	2: StLoc[0](a_ann: I128)
+	3: LdU128(1)
+	4: Call i128::pack(u128): I128
+	5: StLoc[1](b_ann: I128)
+	6: LdU128(340282366920938463463374607431768211455)
+	7: Call i128::pack(u128): I128
+	8: StLoc[2](c_ann: I128)
+	9: LdU128(170141183460469231731687303715884105727)
+	10: Call i128::pack(u128): I128
+	11: StLoc[3](d_ann: I128)
+	12: LdU128(170141183460469231731687303715884105728)
+	13: Call i128::pack(u128): I128
+	14: StLoc[4](e_ann: I128)
+	15: LdU128(0)
+	16: Call i128::pack(u128): I128
+	17: StLoc[5](a: I128)
+	18: LdU128(1)
+	19: Call i128::pack(u128): I128
+	20: StLoc[6](b: I128)
+	21: LdU128(340282366920938463463374607431768211455)
+	22: Call i128::pack(u128): I128
+	23: StLoc[7](c: I128)
+	24: LdU128(170141183460469231731687303715884105727)
+	25: Call i128::pack(u128): I128
+	26: StLoc[8](d: I128)
+	27: LdU128(170141183460469231731687303715884105728)
+	28: Call i128::pack(u128): I128
+	29: StLoc[9](e: I128)
+	30: LdU128(340282366920938463463374607431768211455)
+	31: Call i128::pack(u128): I128
+	32: StLoc[10]($t24: I128)
+	33: LdU128(340282366920938463463374607431768211454)
+	34: Call i128::pack(u128): I128
+	35: StLoc[11]($t26: I128)
+	36: LdU128(340282366920938463463374607431768211453)
+	37: Call i128::pack(u128): I128
+	38: StLoc[12]($t28: I128)
+	39: LdU128(0)
+	40: Call i128::pack(u128): I128
+	41: LdU128(1)
+	42: Call i128::pack(u128): I128
+	43: Call i128::add(I128, I128): I128
+	44: LdU128(1)
+	45: Call i128::pack(u128): I128
+	46: Call i128::add(I128, I128): I128
+	47: LdU128(340282366920938463463374607431768211455)
+	48: Call i128::pack(u128): I128
+	49: Call i128::add(I128, I128): I128
+	50: LdU128(340282366920938463463374607431768211455)
+	51: Call i128::pack(u128): I128
+	52: Call i128::add(I128, I128): I128
+	53: LdU128(170141183460469231731687303715884105727)
+	54: Call i128::pack(u128): I128
+	55: Call i128::add(I128, I128): I128
+	56: LdU128(170141183460469231731687303715884105727)
+	57: Call i128::pack(u128): I128
+	58: Call i128::add(I128, I128): I128
+	59: LdU128(170141183460469231731687303715884105728)
+	60: Call i128::pack(u128): I128
+	61: Call i128::add(I128, I128): I128
+	62: LdU128(170141183460469231731687303715884105728)
+	63: Call i128::pack(u128): I128
+	64: Call i128::add(I128, I128): I128
+	65: MoveLoc[0](a_ann: I128)
+	66: Call i128::add(I128, I128): I128
+	67: MoveLoc[1](b_ann: I128)
+	68: Call i128::add(I128, I128): I128
+	69: MoveLoc[2](c_ann: I128)
+	70: Call i128::add(I128, I128): I128
+	71: MoveLoc[3](d_ann: I128)
+	72: Call i128::add(I128, I128): I128
+	73: MoveLoc[4](e_ann: I128)
+	74: Call i128::add(I128, I128): I128
+	75: MoveLoc[5](a: I128)
+	76: Call i128::add(I128, I128): I128
+	77: MoveLoc[6](b: I128)
+	78: Call i128::add(I128, I128): I128
+	79: MoveLoc[7](c: I128)
+	80: Call i128::add(I128, I128): I128
+	81: MoveLoc[8](d: I128)
+	82: Call i128::add(I128, I128): I128
+	83: MoveLoc[9](e: I128)
+	84: Call i128::add(I128, I128): I128
+	85: MoveLoc[10]($t24: I128)
+	86: Call i128::add(I128, I128): I128
+	87: MoveLoc[11]($t26: I128)
+	88: Call i128::add(I128, I128): I128
+	89: MoveLoc[12]($t28: I128)
+	90: Call i128::add(I128, I128): I128
+	91: Ret
+}
+public test_i64(): I64 /* def_idx: 1 */ {
+L0:	a_ann: I64
+L1:	b_ann: I64
+L2:	c_ann: I64
+L3:	d_ann: I64
+L4:	e_ann: I64
+L5:	a: I64
+L6:	b: I64
+L7:	c: I64
+L8:	d: I64
+L9:	e: I64
+L10:	$t24: I64
+L11:	$t26: I64
+L12:	$t28: I64
+B0:
+	0: LdU64(0)
+	1: Call i64::pack(u64): I64
+	2: StLoc[0](a_ann: I64)
+	3: LdU64(1)
+	4: Call i64::pack(u64): I64
+	5: StLoc[1](b_ann: I64)
+	6: LdU64(18446744073709551615)
+	7: Call i64::pack(u64): I64
+	8: StLoc[2](c_ann: I64)
+	9: LdU64(9223372036854775807)
+	10: Call i64::pack(u64): I64
+	11: StLoc[3](d_ann: I64)
+	12: LdU64(9223372036854775808)
+	13: Call i64::pack(u64): I64
+	14: StLoc[4](e_ann: I64)
+	15: LdU64(0)
+	16: Call i64::pack(u64): I64
+	17: StLoc[5](a: I64)
+	18: LdU64(1)
+	19: Call i64::pack(u64): I64
+	20: StLoc[6](b: I64)
+	21: LdU64(18446744073709551615)
+	22: Call i64::pack(u64): I64
+	23: StLoc[7](c: I64)
+	24: LdU64(9223372036854775807)
+	25: Call i64::pack(u64): I64
+	26: StLoc[8](d: I64)
+	27: LdU64(9223372036854775808)
+	28: Call i64::pack(u64): I64
+	29: StLoc[9](e: I64)
+	30: LdU64(18446744073709551615)
+	31: Call i64::pack(u64): I64
+	32: StLoc[10]($t24: I64)
+	33: LdU64(18446744073709551614)
+	34: Call i64::pack(u64): I64
+	35: StLoc[11]($t26: I64)
+	36: LdU64(18446744073709551613)
+	37: Call i64::pack(u64): I64
+	38: StLoc[12]($t28: I64)
+	39: LdU64(0)
+	40: Call i64::pack(u64): I64
+	41: LdU64(1)
+	42: Call i64::pack(u64): I64
+	43: Call i64::add(I64, I64): I64
+	44: LdU64(1)
+	45: Call i64::pack(u64): I64
+	46: Call i64::add(I64, I64): I64
+	47: LdU64(18446744073709551615)
+	48: Call i64::pack(u64): I64
+	49: Call i64::add(I64, I64): I64
+	50: LdU64(18446744073709551615)
+	51: Call i64::pack(u64): I64
+	52: Call i64::add(I64, I64): I64
+	53: LdU64(9223372036854775807)
+	54: Call i64::pack(u64): I64
+	55: Call i64::add(I64, I64): I64
+	56: LdU64(9223372036854775807)
+	57: Call i64::pack(u64): I64
+	58: Call i64::add(I64, I64): I64
+	59: LdU64(9223372036854775808)
+	60: Call i64::pack(u64): I64
+	61: Call i64::add(I64, I64): I64
+	62: LdU64(9223372036854775808)
+	63: Call i64::pack(u64): I64
+	64: Call i64::add(I64, I64): I64
+	65: MoveLoc[0](a_ann: I64)
+	66: Call i64::add(I64, I64): I64
+	67: MoveLoc[1](b_ann: I64)
+	68: Call i64::add(I64, I64): I64
+	69: MoveLoc[2](c_ann: I64)
+	70: Call i64::add(I64, I64): I64
+	71: MoveLoc[3](d_ann: I64)
+	72: Call i64::add(I64, I64): I64
+	73: MoveLoc[4](e_ann: I64)
+	74: Call i64::add(I64, I64): I64
+	75: MoveLoc[5](a: I64)
+	76: Call i64::add(I64, I64): I64
+	77: MoveLoc[6](b: I64)
+	78: Call i64::add(I64, I64): I64
+	79: MoveLoc[7](c: I64)
+	80: Call i64::add(I64, I64): I64
+	81: MoveLoc[8](d: I64)
+	82: Call i64::add(I64, I64): I64
+	83: MoveLoc[9](e: I64)
+	84: Call i64::add(I64, I64): I64
+	85: MoveLoc[10]($t24: I64)
+	86: Call i64::add(I64, I64): I64
+	87: MoveLoc[11]($t26: I64)
+	88: Call i64::add(I64, I64): I64
+	89: MoveLoc[12]($t28: I64)
+	90: Call i64::add(I64, I64): I64
+	91: Ret
+}
+}
+============ bytecode verification succeeded ========
