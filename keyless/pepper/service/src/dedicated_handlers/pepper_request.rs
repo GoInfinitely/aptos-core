@@ -271,8 +271,9 @@ fn get_verified_derivation_path(
     let derivation_path = derivation_path.unwrap_or(DEFAULT_DERIVATION_PATH.into());
 
     // Verify the derivation path
-    slip_10::get_aptos_derivation_path(&derivation_path)
-        .map_err(|error| PepperServiceError::BadRequest(error.to_string()))
+    slip_10::get_aptos_derivation_path(&derivation_path).map_err(|error| {
+        PepperServiceError::BadRequest(format!("Invalid derivation path: {}", error))
+    })
 }
 
 /// Verifies the JWT signature using the cached JWKs, or fetches the federated JWK if not found in cache
@@ -286,7 +287,7 @@ async fn verify_jwt_signature(
         .header
         .kid
         .clone()
-        .ok_or_else(|| PepperServiceError::BadRequest("missing kid in JWT".to_string()))?;
+        .ok_or_else(|| PepperServiceError::BadRequest("Missing kid in JWT".to_string()))?;
 
     // Get the JWK from the cache, or fetch the federated JWK if not found
     let rsa_jwk = match jwk_fetcher::get_cached_jwk_as_rsa(&claims.claims.iss, &key_id, jwk_cache) {
@@ -388,5 +389,49 @@ fn verify_public_key_expiry_date_secs(
         ))
     } else {
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_get_uid_key_and_value() {
+        // Create test token data
+        let claims = TokenData {
+            claims: Claims {
+                iss: "test_issuer".into(),
+                sub: "test_sub".into(),
+                aud: "test_aud".into(),
+                exp: 0,
+                iat: 0,
+                nonce: "test_nonce".into(),
+                email: Some("test_email".into()),
+                azp: None,
+            },
+            header: Default::default(),
+        };
+
+        // Test with no uid_key (should use the default)
+        let (uid_key, uid_val) = get_uid_key_and_value(None, &claims).unwrap();
+        assert_eq!(uid_key, "sub");
+        assert_eq!(uid_val, "test_sub");
+
+        // Test with "email" uid_key
+        let (uid_key, uid_val) = get_uid_key_and_value(Some("email".into()), &claims).unwrap();
+        assert_eq!(uid_key, "email");
+        assert_eq!(uid_val, "test_email");
+
+        // Test with an unsupported uid_key
+        let result = get_uid_key_and_value(Some("unsupported".to_string()), &claims);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_invalid_derivation_path() {
+        let invalid_path = Some("m/44'/637'/0'/0/0'".to_string()); // Invalid because one index is not hardened
+        let result = get_verified_derivation_path(invalid_path);
+        assert!(result.is_err());
     }
 }
